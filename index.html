@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>중학교 2학년 사회 퀴즈 | 2022 개정 교육과정</title>
+<style>
+:root{
+  --bg:#ffffff;--bg2:#f7f7f5;--bg3:#f0efec;
+  --text:#1a1a1a;--text2:#6b6b6b;--text3:#9b9b9b;
+  --border:rgba(0,0,0,0.10);--border2:rgba(0,0,0,0.18);
+  --r-md:8px;--r-lg:12px;--r-xl:16px;
+  --green:#1D9E75;--green-bg:#E1F5EE;--green-dark:#0F6E56;
+  --red:#E24B4A;--red-bg:#FCEBEB;--red-dark:#A32D2D;
+  --amber:#BA7517;--amber-bg:#FAEEDA;--amber-dark:#633806;
+  --blue:#185FA5;--blue-bg:#E6F1FB;--blue-dark:#0C447C;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#1c1c1e;--bg2:#2c2c2e;--bg3:#3a3a3c;
+    --text:#f0f0f0;--text2:#a0a0a0;--text3:#666;
+    --border:rgba(255,255,255,0.10);--border2:rgba(255,255,255,0.20);
+    --green-bg:#04342C;--red-bg:#501313;--amber-bg:#412402;--blue-bg:#042C53;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;line-height:1.6}
+.app{max-width:780px;margin:0 auto;padding:1rem 1rem 4rem}
+.screen{display:none}.screen.active{display:block}
+
+/* ── TOP BAR ── */
+.topbar{display:flex;align-items:center;gap:10px;padding:.75rem 0 1rem;border-bottom:.5px solid var(--border);margin-bottom:1rem}
+.topbar-title{font-size:16px;font-weight:600;color:var(--text);flex:1}
+.topbar-sub{font-size:11px;color:var(--text3)}
+
+/* ── STATS ── */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1rem}
+.stat-card{background:var(--bg2);border-radius:var(--r-md);padding:10px 8px;text-align:center}
+.stat-num{font-size:20px;font-weight:600;color:var(--text)}
+.stat-lbl{font-size:10px;color:var(--text2);margin-top:2px}
+
+/* ── TABS ── */
+.tab-bar{display:flex;gap:2px;border-bottom:.5px solid var(--border);margin-bottom:1rem;overflow-x:auto}
+.tab{padding:8px 14px;font-size:13px;font-weight:500;color:var(--text2);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s}
+.tab.active{color:var(--text);border-bottom-color:var(--text)}
+.tab-panel{display:none}.tab-panel.active{display:block}
+
+/* ── BUTTONS ── */
+.big-btn{display:flex;align-items:center;gap:10px;width:100%;padding:13px 15px;background:var(--bg2);border:.5px solid var(--border2);border-radius:var(--r-lg);font-size:13px;font-weight:500;color:var(--text);cursor:pointer;margin-bottom:7px;text-align:left;transition:background .15s}
+.big-btn:hover{background:var(--bg3)}
+.big-btn .btn-icon{width:32px;height:32px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.big-btn .btn-label{flex:1}
+.big-btn .btn-sub{font-size:11px;color:var(--text2);margin-top:1px}
+.big-btn .btn-arrow{color:var(--text3);font-size:12px}
+.btn-green .btn-icon{background:var(--green-bg);color:var(--green-dark)}
+.btn-red .btn-icon{background:var(--red-bg);color:var(--red-dark)}
+.btn-amber .btn-icon{background:var(--amber-bg);color:var(--amber-dark)}
+.btn-blue .btn-icon{background:var(--blue-bg);color:var(--blue-dark)}
+.btn-purple .btn-icon{background:#EEEDFE;color:#534AB7}
+
+/* ── UNIT GRID ── */
+.sec-label{font-size:11px;font-weight:600;color:var(--text2);letter-spacing:.05em;margin:1rem 0 .5rem}
+.unit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:7px}
+.unit-card{background:var(--bg);border:.5px solid var(--border);border-radius:var(--r-lg);padding:.85rem 1rem;cursor:pointer;transition:border-color .15s,background .15s}
+.unit-card:hover{border-color:var(--border2);background:var(--bg2)}
+.unit-badge{display:inline-block;font-size:10px;font-weight:600;padding:2px 7px;border-radius:var(--r-md);margin-bottom:5px}
+.unit-name{font-size:12px;font-weight:500;color:var(--text);margin-bottom:2px}
+.unit-count{font-size:10px;color:var(--text2)}
+.unit-pb{height:3px;background:var(--bg3);border-radius:2px;margin-top:7px;overflow:hidden}
+.unit-pf{height:100%;border-radius:2px;transition:width .3s}
+
+/* ── QUIZ ── */
+.quiz-header{display:flex;align-items:center;gap:10px;margin-bottom:1rem}
+.back-btn{background:none;border:.5px solid var(--border2);border-radius:var(--r-md);padding:5px 11px;font-size:12px;cursor:pointer;color:var(--text2)}
+.back-btn:hover{color:var(--text)}
+.quiz-title{font-size:14px;font-weight:500;color:var(--text);flex:1}
+.diff-badge{font-size:10px;font-weight:600;padding:2px 8px;border-radius:var(--r-md)}
+.diff-hard{background:var(--red-bg);color:var(--red-dark)}
+.diff-normal{background:var(--blue-bg);color:var(--blue-dark)}
+.progress-wrap{margin-bottom:1rem}
+.progress-top{display:flex;justify-content:space-between;font-size:11px;color:var(--text2);margin-bottom:5px}
+.progress-bar{height:4px;background:var(--bg3);border-radius:2px;overflow:hidden}
+.progress-fill{height:100%;border-radius:2px;transition:width .4s}
+.q-card{background:var(--bg);border:.5px solid var(--border);border-radius:var(--r-lg);padding:1.1rem;margin-bottom:.85rem}
+.q-meta{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.q-num{font-size:11px;color:var(--text3)}
+.q-text{font-size:15px;color:var(--text);line-height:1.65}
+.options{display:flex;flex-direction:column;gap:6px;margin-bottom:.85rem}
+.opt-btn{background:var(--bg);border:.5px solid var(--border2);border-radius:var(--r-lg);padding:10px .9rem;font-size:13px;color:var(--text);cursor:pointer;text-align:left;transition:border-color .15s,background .15s;display:flex;align-items:flex-start;gap:9px;line-height:1.5}
+.opt-btn:hover:not(:disabled){border-color:var(--text3);background:var(--bg2)}
+.opt-num{font-size:11px;font-weight:600;color:var(--text2);min-width:16px;padding-top:1px}
+.opt-btn.correct{border-color:var(--green);background:var(--green-bg)}
+.opt-btn.correct .opt-num{color:var(--green-dark)}
+.opt-btn.wrong{border-color:var(--red);background:var(--red-bg)}
+.opt-btn.wrong .opt-num{color:var(--red-dark)}
+.opt-btn:disabled{cursor:default}
+.feedback-box{border-radius:var(--r-md);padding:10px 12px;font-size:12px;line-height:1.7;margin-bottom:.85rem;display:none}
+.feedback-correct{background:var(--green-bg);color:var(--green-dark)}
+.feedback-wrong{background:var(--red-bg);color:var(--red-dark)}
+.next-btn{display:none;width:100%;padding:11px;background:var(--bg2);border:.5px solid var(--border2);border-radius:var(--r-lg);font-size:13px;font-weight:500;cursor:pointer;color:var(--text);transition:background .15s}
+.next-btn:hover{background:var(--bg3)}
+
+/* ── RESULT ── */
+.result-wrap{text-align:center;padding:2rem 0}
+.result-score{font-size:52px;font-weight:700;color:var(--text);margin:.75rem 0 .4rem}
+.result-sub{font-size:13px;color:var(--text2);margin-bottom:.5rem}
+.result-grade{font-size:18px;font-weight:600;margin-bottom:1.5rem}
+.result-bar-wrap{max-width:320px;margin:0 auto 1.5rem}
+.result-bar-label{display:flex;justify-content:space-between;font-size:11px;color:var(--text2);margin-bottom:4px}
+.result-bar{height:8px;background:var(--bg3);border-radius:4px;overflow:hidden}
+.result-bar-fill{height:100%;border-radius:4px;transition:width .8s}
+.result-btns{display:flex;flex-direction:column;gap:7px;max-width:260px;margin:0 auto}
+.r-btn{padding:10px;border-radius:var(--r-lg);border:.5px solid var(--border2);background:var(--bg2);font-size:13px;cursor:pointer;color:var(--text);transition:background .15s}
+.r-btn:hover{background:var(--bg3)}
+
+/* ── THEORY ── */
+.theory-nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:1rem}
+.t-nav-btn{padding:5px 10px;font-size:11px;border:.5px solid var(--border2);border-radius:var(--r-md);cursor:pointer;background:var(--bg2);color:var(--text2);transition:background .15s;font-weight:500}
+.t-nav-btn.active,.t-nav-btn:hover{background:var(--bg3);color:var(--text)}
+.theory-card{background:var(--bg);border:.5px solid var(--border);border-radius:var(--r-lg);padding:1.1rem 1.25rem;margin-bottom:.8rem}
+.t-unit-badge{display:inline-block;font-size:10px;font-weight:600;padding:2px 8px;border-radius:var(--r-md);margin-bottom:.5rem}
+.t-title{font-size:17px;font-weight:600;color:var(--text);margin-bottom:1rem}
+.t-section{margin-bottom:1.1rem;padding-bottom:1.1rem;border-bottom:.5px solid var(--border)}
+.t-section:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.t-sec-title{font-size:12px;font-weight:600;color:var(--text2);margin-bottom:.5rem;letter-spacing:.04em}
+.t-body{font-size:13px;color:var(--text);line-height:1.75;margin-bottom:.5rem}
+.t-table{width:100%;border-collapse:collapse;font-size:12px;margin:.5rem 0}
+.t-table th{background:var(--bg2);padding:6px 10px;text-align:left;font-weight:600;color:var(--text2);border:.5px solid var(--border)}
+.t-table td{padding:6px 10px;border:.5px solid var(--border);color:var(--text);vertical-align:top}
+.t-table tr:nth-child(even) td{background:var(--bg2)}
+.t-list{list-style:none;padding:0}
+.t-list li{padding:5px 0;border-bottom:.5px solid var(--border);font-size:12px;color:var(--text);line-height:1.65;display:flex;gap:6px}
+.t-list li:last-child{border-bottom:none}
+.t-list li::before{content:"▸";color:var(--text3);flex-shrink:0;margin-top:1px}
+.t-keyword{display:inline-block;background:var(--blue-bg);color:var(--blue-dark);font-size:10px;font-weight:600;padding:1px 6px;border-radius:4px;margin:1px 2px}
+.t-formula{background:var(--bg2);border:.5px solid var(--border);border-radius:var(--r-md);padding:8px 12px;font-size:12px;color:var(--text);margin:.4rem 0;font-family:monospace}
+.t-highlight{background:var(--amber-bg);border-left:3px solid var(--amber);padding:8px 10px;border-radius:0 var(--r-md) var(--r-md) 0;font-size:12px;color:var(--text);margin:.4rem 0;line-height:1.65}
+.theory-btns{display:flex;gap:7px;margin-top:.5rem}
+.theory-btn{flex:1;padding:9px;background:var(--bg2);border:.5px solid var(--border2);border-radius:var(--r-lg);font-size:12px;font-weight:500;cursor:pointer;color:var(--text);transition:background .15s;text-align:center}
+.theory-btn:hover{background:var(--bg3)}
+.theory-btn.hard{border-color:var(--red);color:var(--red-dark);background:var(--red-bg)}
+
+/* ── WRONG NOTE ── */
+.wrong-filter{display:flex;gap:5px;margin-bottom:.75rem;flex-wrap:wrap}
+.filter-btn{padding:4px 10px;font-size:11px;border:.5px solid var(--border2);border-radius:var(--r-md);cursor:pointer;background:var(--bg2);color:var(--text2);font-weight:500;transition:background .15s}
+.filter-btn.active{background:var(--text);color:var(--bg)}
+.wrong-list{display:flex;flex-direction:column;gap:6px}
+.wrong-item{background:var(--bg);border:.5px solid var(--border);border-radius:var(--r-lg);padding:.85rem 1rem;cursor:pointer;transition:border-color .15s}
+.wrong-item:hover{border-color:var(--border2)}
+.wi-q{font-size:12px;color:var(--text);line-height:1.55;margin-bottom:5px}
+.wi-foot{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.wi-wrong{color:var(--red-dark);font-size:10px;font-weight:600}
+.wi-ok{color:var(--green-dark);font-size:10px;font-weight:600}
+.wi-rate{font-size:10px;color:var(--text3)}
+.empty-state{text-align:center;padding:3rem 0;color:var(--text2);font-size:13px;line-height:2}
+
+/* ── MISC ── */
+.pill{display:inline-block;font-size:10px;font-weight:600;padding:1px 6px;border-radius:4px}
+.scroll-hint{font-size:10px;color:var(--text3);text-align:center;margin-top:.5rem}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- HOME -->
+<div id="home" class="screen active">
+  <div class="topbar">
+    <div>
+      <div class="topbar-title">중2 사회 퀴즈</div>
+      <div class="topbar-sub">2022 개정 교육과정 · 8단원 · 이론+문제</div>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-num" id="st-total">0</div><div class="stat-lbl">전체 문제</div></div>
+    <div class="stat-card"><div class="stat-num" id="st-solved">0</div><div class="stat-lbl">푼 문제</div></div>
+    <div class="stat-card"><div class="stat-num" id="st-correct">0</div><div class="stat-lbl">맞힌 문제</div></div>
+    <div class="stat-card"><div class="stat-num" id="st-rate">0%</div><div class="stat-lbl">정답률</div></div>
+  </div>
+
+  <div class="tab-bar">
+    <div class="tab active" onclick="switchTab('quiz-tab',this)">문제풀기</div>
+    <div class="tab" onclick="switchTab('theory-tab',this)">이론정리</div>
+    <div class="tab" onclick="switchTab('wrong-tab',this)">오답노트</div>
+  </div>
+
+  <div id="quiz-tab" class="tab-panel active">
+    <button class="big-btn btn-green" onclick="startQuiz('all','all')">
+      <div class="btn-icon">📝</div>
+      <div class="btn-label"><div>전체 문제 풀기</div><div class="btn-sub">기본 + 고난도 랜덤 출제</div></div>
+      <div class="btn-arrow">›</div>
+    </button>
+    <button class="big-btn btn-red" onclick="startQuiz('all','hard')">
+      <div class="btn-icon">🔥</div>
+      <div class="btn-label"><div>고난도 문제만</div><div class="btn-sub">심화·적용 문제 집중 풀기</div></div>
+      <div class="btn-arrow">›</div>
+    </button>
+    <button class="big-btn btn-amber" onclick="startWrongOnly()">
+      <div class="btn-icon">⚡</div>
+      <div class="btn-label"><div>오답만 풀기</div><div class="btn-sub">틀린 문제만 선별 풀기</div></div>
+      <div class="btn-arrow">›</div>
+    </button>
+    <button class="big-btn btn-purple" onclick="startTopWrong()">
+      <div class="btn-icon">📊</div>
+      <div class="btn-label"><div>최다 오답 풀기</div><div class="btn-sub">가장 많이 틀린 문제 TOP 30</div></div>
+      <div class="btn-arrow">›</div>
+    </button>
+    <div class="sec-label">단원별 선택</div>
+    <div class="unit-grid" id="unit-grid"></div>
+  </div>
+
+  <div id="theory-tab" class="tab-panel">
+    <div class="theory-nav" id="theory-nav"></div>
+    <div id="theory-content"></div>
+  </div>
+
+  <div id="wrong-tab" class="tab-panel">
+    <div id="wrong-content"></div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="screen">
+  <div class="quiz-header">
+    <button class="back-btn" onclick="goHome()">← 홈</button>
+    <div class="quiz-title" id="quiz-title"></div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-top"><span id="prog-text"></span><span id="score-text"></span></div>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%;background:var(--green)"></div></div>
+  </div>
+  <div class="q-card">
+    <div class="q-meta">
+      <span class="q-num" id="q-num"></span>
+      <span class="diff-badge" id="diff-badge"></span>
+      <span id="unit-badge-q" class="pill"></span>
+    </div>
+    <div class="q-text" id="q-text"></div>
+  </div>
+  <div class="options" id="options"></div>
+  <div class="feedback-box" id="feedback"></div>
+  <button class="next-btn" id="next-btn" onclick="nextQ()">다음 문제 →</button>
+</div>
+
+<!-- RESULT -->
+<div id="result" class="screen">
+  <div class="result-wrap">
+    <div style="font-size:13px;color:var(--text2)">퀴즈 완료!</div>
+    <div class="result-score" id="res-score"></div>
+    <div class="result-sub" id="res-sub"></div>
+    <div class="result-grade" id="res-grade"></div>
+    <div class="result-bar-wrap">
+      <div class="result-bar-label"><span>정답률</span><span id="res-pct-lbl"></span></div>
+      <div class="result-bar"><div class="result-bar-fill" id="res-bar" style="background:var(--green)"></div></div>
+    </div>
+    <div class="result-btns">
+      <button class="r-btn" onclick="retryQuiz()">다시 풀기</button>
+      <button class="r-btn" onclick="startWrongOnlyResult()">이 세트 오답만 풀기</button>
+      <button class="r-btn" onclick="goHome()">홈으로</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+//  DATA
+// ══════════════════════════════════════════════
+const UNITS=[
+  {id:1,name:"인권과 헌법",col:"#534AB7",bg:"#EEEDFE"},
+  {id:2,name:"헌법과 국가 기관",col:"#0F6E56",bg:"#E1F5EE"},
+  {id:3,name:"경제생활과 선택",col:"#993C1D",bg:"#FAECE7"},
+  {id:4,name:"시장 경제와 가격",col:"#185FA5",bg:"#E6F1FB"},
+  {id:5,name:"국민 경제와 국제 거래",col:"#3B6D11",bg:"#EAF3DE"},
+  {id:6,name:"국제 사회와 국제 정치",col:"#854F0B",bg:"#FAEEDA"},
+  {id:7,name:"인구 변화와 인구 문제",col:"#993556",bg:"#FBEAF0"},
+  {id:8,name:"사람이 만든 삶터, 도시",col:"#5F5E5A",bg:"#F1EFE8"}
+];
+
+// ── 이론 데이터 ──
+const THEORY=[
+{u:1,title:"인권과 헌법",sections:[
+  {t:"1. 인권의 의미와 특성",
+   body:"인권(人權)이란 인간이라는 이유만으로 당연히 갖는 권리입니다. 특정 국가나 법이 부여하는 것이 아니라 태어날 때부터 자연적으로 주어지는 천부적 권리입니다.",
+   table:{head:["특성","의미","예시"],rows:[
+     ["천부성","태어날 때부터 갖는 권리","생명권은 출생 즉시 발생"],
+     ["보편성","모든 인간에게 적용","인종·성별·국적·종교 무관"],
+     ["불가침성","누구도 빼앗거나 침해 불가","국가도 침해 불가(절대성)"],
+     ["항구성","영구적으로 지속","시효 소멸 없음, 포기 불가"]
+   ]}},
+  {t:"2. 인권의 역사적 발전",
+   body:"인권은 역사적 투쟁을 통해 점차 확장되어 왔습니다.",
+   items:["1215 마그나카르타(영국): 왕도 법 아래 있음을 인정한 최초 문서","1688 명예혁명 → 권리장전: 의회 주권·국민 권리 확립","17~18세기 시민 혁명: 자유·평등 이념 확산, 절대 왕정 타파","1776 미국 독립 선언: 생명·자유·행복 추구권 명시","1789 프랑스 인권 선언: 자유·평등·박애 선언","1919~20세기: 노동권·참정권(여성 포함) 확대","1948 세계 인권 선언(UDHR): 유엔 채택, 현대 인권의 국제적 기준"],
+   highlight:"시민적·정치적 권리(1세대) → 경제·사회·문화적 권리(2세대) → 집단적 권리·개발권(3세대) 순으로 발전"},
+  {t:"3. 기본권의 종류",
+   body:"우리 헌법은 5가지 유형의 기본권을 보장합니다.",
+   table:{head:["종류","내용","헌법 조항(예)"],rows:[
+     ["평등권","합리적 이유 없는 차별 금지","제11조: 법 앞에 평등"],
+     ["자유권","국가 간섭 없이 자유롭게 행동","신체의 자유(12조), 양심·종교·표현·집회·직업 선택의 자유"],
+     ["사회권","인간다운 생활 보장 요구","교육권(31조), 근로권(32조), 사회보장권(34조), 환경권(35조)"],
+     ["참정권","국가 의사 결정 참여","선거권(24조), 피선거권(25조), 국민 투표권(72조)"],
+     ["청구권","기본권 침해 시 구제 요청","청원권(26조), 재판청구권(27조), 국가 배상청구권(29조)"]
+   ]}},
+  {t:"4. 기본권의 제한과 한계",
+   body:"헌법 제37조 제2항에 따라 기본권은 법률로 제한할 수 있습니다.",
+   items:["제한 목적: 국가 안전보장·질서 유지·공공복리","제한 방식: 반드시 법률로만 가능(법률 유보 원칙)","과잉 금지 원칙(비례의 원칙) 준수 필수"],
+   table:{head:["과잉 금지 원칙 4요소","설명"],rows:[
+     ["목적의 정당성","제한 목적이 헌법적으로 정당해야 함"],
+     ["방법의 적정성","목적 달성을 위한 적합한 수단이어야 함"],
+     ["피해의 최소성","기본권 침해가 최소한에 그쳐야 함"],
+     ["법익의 균형성","달성하는 공익이 침해되는 사익보다 커야 함"]
+   ]},
+   highlight:"절대적 한계: 기본권의 본질적 내용은 어떠한 경우에도 침해 불가"},
+  {t:"5. 인권 침해 구제 기관",
+   table:{head:["기관","특징","구제 방법"],rows:[
+     ["국가 인권 위원회","독립 기관, 사법적 강제력 없음","진정 접수·조사·구제 권고"],
+     ["법원","사법 기관","민사·형사·행정 소송"],
+     ["헌법 재판소","위헌 심사 전문 기관","헌법 소원 심판(공권력에 의한 침해)"],
+     ["국민 권익 위원회","행정 구제 전문","고충 민원 처리·부패 신고"]
+   ]}}
+]},
+
+{u:2,title:"헌법과 국가 기관",sections:[
+  {t:"1. 헌법의 의의와 기능",
+   body:"헌법은 국가의 최고 법규범으로, 모든 법률·명령·규칙은 헌법에 위반될 수 없습니다.",
+   items:["국가 구성 원리 규정: 민주공화국(제1조), 국민 주권(제1조 2항)","기본권 보장: 국민의 자유와 권리를 보장하는 최고 보루","권력 제한: 국가 권력도 헌법의 테두리 안에서만 행사 가능","최고 법규성: 헌법에 위배되는 법률은 위헌 무효"],
+   highlight:"헌법 제1조: ①대한민국은 민주공화국이다. ②대한민국의 주권은 국민에게 있고, 모든 권력은 국민으로부터 나온다."},
+  {t:"2. 권력 분립의 원리",
+   body:"한 기관이 모든 권력을 독점하면 독재가 발생합니다. 이를 막기 위해 입법·행정·사법을 분리하고 서로 견제·균형하게 합니다.",
+   table:{head:["기관","담당 권력","주요 기능"],rows:[
+     ["국회(입법부)","입법권","법률 제정·개정, 예산 심의, 국정 감사·조사"],
+     ["대통령·정부(행정부)","행정권","법률 집행, 정책 수립·시행, 외교·국방"],
+     ["법원·헌재(사법부)","사법권","재판, 위헌 법률 심판, 기본권 구제"]
+   ]}},
+  {t:"3. 국회의 구성과 권한",
+   items:["구성: 지역구의원 + 비례대표의원, 임기 4년","의결: 재적의원 과반수 출석 + 출석의원 과반수 찬성(일반 법률)","헌법 개정: 재적의원 2/3 이상 찬성 후 국민 투표","주요 권한: 법률 제정, 예산안 심의·의결, 조약 체결 동의, 대통령 탄핵 소추, 국정 감사·조사, 국무총리·장관 인사청문"],
+   highlight:"탄핵 소추: 재적의원 과반수 발의 + 재적의원 2/3 이상 찬성 → 헌법재판소 탄핵 심판"},
+  {t:"4. 대통령과 행정부",
+   items:["대통령: 국가 원수 + 행정부 수반, 임기 5년 단임","행정부의 중요 정책 심의: 국무회의(의장=대통령)","대통령 권한: 법률안 거부권(재의 요구), 조약 체결·선전 포고, 긴급 명령권, 사면권","감사원: 국가 세입·세출 결산 검사 + 국가 기관 직무 감찰(행정부 소속)"],
+   table:{head:["권한","내용","제한"],rows:[
+     ["법률안 거부권","국회 법률안에 재의 요구","국회 재적의원 2/3 이상 재의결 시 확정"],
+     ["조약 체결","외국과 조약 체결","국회 동의 필요(중요 조약)"],
+     ["긴급 명령권","국가 위기 시 긴급 조치","국회 승인 필요"]
+   ]}},
+  {t:"5. 법원과 헌법재판소",
+   items:["법원: 민사·형사·행정·가사·소년 재판, 3심제(지방법원→고등법원→대법원)","법관의 독립: 헌법과 법률에 의하여 양심에 따라 독립 심판(신분 보장)","헌법재판소: 9명 재판관, 위헌 법률 심판·탄핵·권한 쟁의·헌법 소원·정당 해산"],
+   table:{head:["헌법재판소 권한","내용","결정 정족수"],rows:[
+     ["위헌 법률 심판","법률의 위헌 여부","재판관 6명 이상 찬성"],
+     ["탄핵 심판","대통령·장관 등 탄핵","재판관 6명 이상 찬성"],
+     ["헌법 소원 심판","공권력에 의한 기본권 침해","재판관 6명 이상 찬성"],
+     ["권한 쟁의 심판","국가 기관 간 권한 분쟁","재판관 과반수"]
+   ]}}
+]},
+
+{u:3,title:"경제생활과 선택",sections:[
+  {t:"1. 경제 문제의 발생",
+   body:"인간의 욕구는 무한하지만 이를 충족할 자원은 유한(희소)합니다. 이 희소성 때문에 모든 경제 문제가 발생합니다.",
+   items:["기본 경제 문제 3가지: 무엇을 얼마나 생산할 것인가 / 어떻게 생산할 것인가 / 누구를 위해 생산할 것인가","재화(유형): 스마트폰·식품·의류 / 서비스(무형): 교육·의료·이발"],
+   highlight:"희소성 ≠ 희귀성. 공기는 희귀하지 않지만, 깨끗한 공기는 희소할 수 있음"},
+  {t:"2. 합리적 선택과 기회비용",
+   items:["기회비용 = 명시적 비용(실제 지출) + 암묵적 비용(포기한 것의 가치)","합리적 선택: 편익(Benefit) ≥ 비용(Cost, 기회비용 포함)","매몰 비용: 이미 지출·회수 불가능 → 미래 선택 시 고려하지 않는 것이 합리적"],
+   formula:"기회비용 = 차선의 대안에서 얻을 수 있는 최대 가치",
+   highlight:"콩코드 오류(concorde fallacy): 이미 투자한 매몰 비용이 아까워 계속 손실을 감수하는 비합리적 행동"},
+  {t:"3. 경제 주체",
+   table:{head:["경제 주체","주요 역할","소득/지출"],rows:[
+     ["가계","생산 요소 제공 + 소비","임금·이자·지대 수취 → 소비 지출"],
+     ["기업","재화·서비스 생산·판매","생산 요소 구입 → 이윤 추구"],
+     ["정부","공공재 제공, 조세 징수","세금 수입 → 공공 지출(재분배)"],
+     ["외국","수출입·국제 거래","무역·투자·원조"]
+   ]}},
+  {t:"4. 경제 체제",
+   table:{head:["구분","시장 경제","계획 경제","혼합 경제"],rows:[
+     ["자원 배분","가격 기구(시장)","국가 계획","시장+정부 개입"],
+     ["재산권","사유 재산 보장","공유(국유화)","부분적 사유"],
+     ["경쟁","자유 경쟁","국가 통제","규제된 경쟁"],
+     ["사례","미국·한국","구 소련·북한","대부분 현대 국가"]
+   ]}},
+  {t:"5. 국민 경제의 순환",
+   body:"가계·기업·정부·외국이 서로 재화·서비스·소득을 주고받으며 경제가 순환합니다.",
+   items:["가계 → 기업: 노동·자본·토지 제공 / 기업 → 가계: 임금·이자·지대 지급","기업 → 시장: 재화·서비스 공급 / 가계 → 시장: 소비 지출","정부 역할: 세금 징수 → 공공 서비스 제공, 소득 재분배"]}
+]},
+
+{u:4,title:"시장 경제와 가격",sections:[
+  {t:"1. 수요와 수요 법칙",
+   body:"수요란 소비자가 특정 가격에서 구매하고자 하는 의도와 구매 능력을 갖춘 욕구입니다.",
+   items:["수요 법칙: 가격↑ → 수요량↓ (역의 관계) → 수요 곡선은 우하향"],
+   table:{head:["수요 변화 요인","방향","예시"],rows:[
+     ["소득 증가(정상재)","수요 증가(우이동)","소득↑ → 승용차 수요↑"],
+     ["소득 증가(열등재)","수요 감소(좌이동)","소득↑ → 라면 수요↓"],
+     ["대체재 가격 상승","수요 증가","콜라 가격↑ → 사이다 수요↑"],
+     ["보완재 가격 상승","수요 감소","휘발유 가격↑ → 자동차 수요↓"],
+     ["소비자 선호 증가","수요 증가","건강 관심↑ → 유기농 수요↑"],
+     ["미래 가격 상승 예상","현재 수요 증가","부동산 가격 상승 예상 → 현재 구매↑"]
+   ]}},
+  {t:"2. 공급과 공급 법칙",
+   body:"공급이란 생산자가 특정 가격에서 판매하고자 하는 의도를 가진 양입니다.",
+   items:["공급 법칙: 가격↑ → 공급량↑ (정의 관계) → 공급 곡선은 우상향"],
+   table:{head:["공급 변화 요인","방향","예시"],rows:[
+     ["생산 비용 감소","공급 증가(우이동)","원자재 가격↓ → 더 많이 공급"],
+     ["기술 발전","공급 증가","반도체 기술↑ → 생산량↑"],
+     ["생산자 수 증가","공급 증가","신규 업체 진입→ 공급↑"],
+     ["미래 가격 상승 예상","현재 공급 감소","나중에 팔려고 비축"],
+     ["기후 불순(농업)","공급 감소","가뭄 → 쌀 공급↓"]
+   ]}},
+  {t:"3. 균형 가격과 시장 조절",
+   body:"균형 가격이란 수요량=공급량이 되는 가격으로, 시장은 자동으로 균형을 향해 움직입니다.",
+   table:{head:["상황","원인","조정 방향"],rows:[
+     ["초과 수요(품귀)","가격 < 균형 가격","가격 상승 압력 → 균형으로"],
+     ["초과 공급(재고)","가격 > 균형 가격","가격 하락 압력 → 균형으로"],
+     ["균형","수요량 = 공급량","가격 안정"]
+   ]}},
+  {t:"4. 관련재와 가격 변화",
+   table:{head:["관련재 종류","정의","가격 변화의 영향"],rows:[
+     ["대체재","서로 대신 소비 가능","A 가격↑ → B 수요↑(B 수요 곡선 우이동)"],
+     ["보완재","함께 소비될 때 효용↑","A 가격↑ → A 수요량↓ → B 수요도↓"],
+     ["독립재","상관관계 없는 재화","A 가격 변화가 B에 영향 없음"]
+   ]},
+   highlight:"대체재 예: 버터↔마가린, 콜라↔사이다, 쌀↔빵 / 보완재 예: 자동차+휘발유, 프린터+잉크, 커피+설탕"},
+  {t:"5. 정부의 가격 개입",
+   table:{head:["제도","정의","설정 위치","결과"],rows:[
+     ["가격 상한제","최고 가격 설정","균형가격 이하","초과 수요(품귀), 암시장 발생 가능"],
+     ["가격 하한제","최저 가격 설정","균형가격 이상","초과 공급(재고 누적)"]
+   ]},
+   items:["가격 상한제 사례: 아파트 분양가 상한제, 전세 가격 상한, 전시 물자 통제","가격 하한제 사례: 최저 임금제(노동 시장), 농산물 최저 가격 보장"],
+   highlight:"시장 실패: 독점·외부 효과·공공재·정보 비대칭 → 정부 개입 필요. 정부 실패: 정부 개입이 오히려 효율 저하"},
+  {t:"6. 외부 효과",
+   table:{head:["구분","정의","예시","해결책"],rows:[
+     ["외부 경제(+)","제3자에게 이익","과수원 옆 양봉업, 예방 접종","보조금 지급(과소 공급 보완)"],
+     ["외부 불경제(-)","제3자에게 비용","공장 매연·소음, 흡연","세금 부과(피구세), 규제"]
+   ]}}
+]},
+
+{u:5,title:"국민 경제와 국제 거래",sections:[
+  {t:"1. 국민 경제의 주요 지표",
+   table:{head:["지표","정의","의의"],rows:[
+     ["GDP","일정 기간 영토 내 생산된 모든 최종 재화·서비스 시장 가치 합계","국가 경제 규모 측정"],
+     ["경제 성장률","GDP 증가율","경제의 성장 속도"],
+     ["1인당 GDP","GDP ÷ 인구","평균 생활 수준 비교"],
+     ["실업률","실업자÷경제활동인구×100","노동 시장 상황"],
+     ["CPI(소비자물가지수)","소비자가 구입하는 재화·서비스 가격 변동","물가·인플레이션 측정"]
+   ]},
+   formula:"경제 성장률(%) = (금년 GDP - 전년 GDP) / 전년 GDP × 100",
+   highlight:"GDP vs GNP: GDP=영토 기준(내국인+외국인), GNP=국민 기준(내국인이 세계 어디서 생산하든)"},
+  {t:"2. 인플레이션과 디플레이션",
+   table:{head:["구분","인플레이션","디플레이션"],rows:[
+     ["정의","물가 지속 상승","물가 지속 하락"],
+     ["화폐 가치","하락","상승"],
+     ["채무자","유리(실질 부채↓)","불리(실질 부채↑)"],
+     ["채권자","불리(실질 가치↓)","유리(실질 가치↑)"],
+     ["고정소득자","불리(실질 구매력↓)","유리(실질 구매력↑)"],
+     ["경제 활동","초기 활발, 장기 불안정","위축(소비·투자↓, 경기 침체)"]
+   ]},
+   highlight:"스태그플레이션: 경기 침체(stagnation) + 인플레이션(inflation)의 합성어 → 최악의 경제 상황"},
+  {t:"3. 경기 변동과 경제 정책",
+   table:{head:["구분","재정 정책(정부)","통화 정책(중앙은행)"],rows:[
+     ["경기 침체 시","세금↓ + 지출↑ (확대 재정)","기준 금리↓ → 소비·투자↑"],
+     ["경기 과열 시","세금↑ + 지출↓ (긴축 재정)","기준 금리↑ → 소비·투자↓"],
+     ["목표","경기 안정, 고용 확대","물가 안정, 금융 안정"]
+   ]}},
+  {t:"4. 실업의 종류",
+   table:{head:["종류","원인","특징"],rows:[
+     ["마찰적 실업","직장 이동 중 탐색 기간","자발적, 자연 실업률 일부"],
+     ["구조적 실업","산업 구조 변화(기술 발전)","비자발적, 장기 실업 위험"],
+     ["계절적 실업","계절에 따른 수요 변화","반복적(농업·관광업 등)"],
+     ["경기적 실업","경기 침체","비자발적, 경기 회복 시 해소"]
+   ]},
+   highlight:"완전 고용: 비자발적 실업이 없는 상태(마찰적·구조적 실업은 존재할 수 있음)"},
+  {t:"5. 국제 무역과 비교 우위",
+   body:"비교 우위 이론(리카도): 각국이 상대적으로 기회비용이 낮은 재화에 특화하여 교역하면 양국 모두 이익",
+   formula:"비교 우위: 자국의 기회비용 < 상대국의 기회비용인 재화에 특화",
+   items:["자유 무역 협정(FTA): 관세 철폐·무역 장벽 완화 → 소비자 이익, 경쟁력 없는 산업 피해 가능","보호 무역: 관세·수입 쿼터 부과 → 자국 산업 보호, 소비자 가격 상승"],
+   table:{head:["환율 변화","수출","수입","물가"],rows:[
+     ["환율 상승(원화 약세)","유리(달러 표시 가격↓)","불리(원화 기준 비싸짐)","상승 압력"],
+     ["환율 하락(원화 강세)","불리(달러 표시 가격↑)","유리(원화 기준 저렴)","하락 압력"]
+   ]},
+   highlight:"경상 수지 흑자 = 수출 > 수입 (외화 유입↑) / 경상 수지 적자 = 수입 > 수출 (외화 유출↑)"}
+]},
+
+{u:6,title:"국제 사회와 국제 정치",sections:[
+  {t:"1. 국제 사회의 특성",
+   body:"국제 사회는 주권 국가들로 구성되며, 국내 사회와 달리 강제력 있는 상위 권력(세계 정부)이 없습니다.",
+   items:["주권 평등 원칙: 모든 국가는 법적으로 평등한 주권 보유","하지만 현실에서는 군사력·경제력 차이로 강대국의 영향력이 큼(현실주의)","자국 이익 우선 행동: 안보 딜레마, 무역 마찰 등 갈등 발생"],
+   table:{head:["이론","핵심 주장","예시"],rows:[
+     ["현실주의","국가는 자국 이익과 안보를 최우선으로 행동","세력 균형, 핵 억지력"],
+     ["자유주의","국제 협력·기구·국제법으로 평화 가능","UN, WTO, EU"],
+     ["구성주의","국제 규범과 정체성이 국가 행동에 영향","인권 규범, 민주주의 확산"]
+   ]}},
+  {t:"2. 국제 사회의 행위자",
+   table:{head:["행위자","특징","사례"],rows:[
+     ["국가","가장 기본적·중요한 행위자","미국·중국·한국 등"],
+     ["국제기구","국가들이 협력을 위해 설립","UN, WTO, IMF, NATO"],
+     ["다국적 기업","여러 나라에서 생산·판매","삼성, 애플, 아마존"],
+     ["NGO(비정부기구)","시민 사회 기반, 비영리","그린피스, 국제 앰네스티"],
+     ["개인","테러리스트·활동가 등도 영향력","만델라, 그레타 툰베리"]
+   ]}},
+  {t:"3. 주요 국제기구",
+   table:{head:["기구","설립 목적","주요 역할"],rows:[
+     ["UN(유엔)","국제 평화·안전 유지","안보리·총회·ICJ 운영, 인도주의 지원"],
+     ["WTO","자유 무역 촉진","무역 분쟁 해결, 관세 협상"],
+     ["IMF","국제 통화 안정","외환 위기 지원, 국제 결제"],
+     ["World Bank","개발도상국 지원","빈곤 감소, 개발 자금 대출"],
+     ["UNHCR","난민 보호","난민 지위 결정·보호·지원"],
+     ["ICJ","국가 간 법적 분쟁","국제법에 따른 판결"]
+   ]}},
+  {t:"4. 국제 분쟁 해결 방법",
+   items:["외교 협상: 당사국 간 직접 대화","중재: 제3자가 구속력 있는 결정 제시","조정: 제3자가 해결책 권고(구속력 없음)","ICJ 제소: 국제법에 따른 사법적 해결","UN 안보리: 경제 제재, 평화 유지군 파견"],
+   highlight:"UN 안보리 거부권: 상임이사국 5개국(미·영·프·러·중) 중 1개국이라도 반대하면 결의 불성립 → 강대국의 영향력"},
+  {t:"5. 세계화와 국제 문제",
+   table:{head:["세계화 영향","긍정적","부정적"],rows:[
+     ["경제","무역·투자 확대, 경제 성장","선진국·개발도상국 격차 심화"],
+     ["문화","문화 교류 활성화, 다양성","문화 획일화(서구화), 전통 문화 소멸"],
+     ["환경","환경 문제 공동 대응 가능","초국경 환경 오염 확산"],
+     ["안보","국제 협력 강화","테러·사이버 범죄 국제화"]
+   ]},
+   items:["기후 변화: 파리 협정(2015), 탄소 중립 목표","테러: 비국가 행위자 위협, 국제 공조 대응","핵 비확산: NPT(핵비확산조약), IAEA 사찰","난민: UNHCR, 국제 이주 기구(IOM) 지원"]}
+]},
+
+{u:7,title:"인구 변화와 인구 문제",sections:[
+  {t:"1. 인구 변화의 지표",
+   table:{head:["지표","정의","공식"],rows:[
+     ["자연 증가","출생과 사망의 차이","출생자 수 - 사망자 수"],
+     ["합계 출산율","여성 1명이 가임 기간 낳을 평균 자녀 수","15~49세 연령별 출산율 합계"],
+     ["인구 성장률","인구의 증감 비율","(자연 증가 + 순이동) / 기존 인구 × 100"],
+     ["인구 밀도","단위 면적당 인구","인구 ÷ 면적(명/㎢)"],
+     ["노령화 지수","유소년 인구 100명당 노인 수","65세 이상 인구 / 0~14세 인구 × 100"]
+   ]}},
+  {t:"2. 고령화 단계와 기준",
+   table:{head:["단계","기준(65세 이상 비율)","특징"],rows:[
+     ["일반 사회","7% 미만","고령화 이전"],
+     ["고령화 사회","7% 이상","고령화 시작"],
+     ["고령 사회","14% 이상","급격한 고령화"],
+     ["초고령 사회","20% 이상","심각한 고령화"]
+   ]},
+   highlight:"우리나라: 2000년 고령화 사회 → 2017년 고령 사회 → 2025년 초고령 사회 진입. 세계 최빠른 속도"},
+  {t:"3. 인구 구조 유형",
+   table:{head:["유형","특징","해당 국가"],rows:[
+     ["피라미드형","출생률·사망률 모두 높음, 젊은 층 많음","개발도상국(아프리카 등)"],
+     ["종형","출생률·사망률 함께 감소, 연령 균형","중진국 과도기"],
+     ["방추형","저출산·고령화 심화, 중장년층 비대","선진국(독일·이탈리아)"],
+     ["역피라미드형","초저출산, 노인 인구 > 유소년","한국 미래 전망"]
+   ]}},
+  {t:"4. 인구 이동의 요인",
+   table:{head:["구분","배출 요인(Push)","흡인 요인(Pull)"],rows:[
+     ["경제","실업·빈곤·저임금","일자리·고임금·경제 성장"],
+     ["정치","전쟁·박해·독재","정치적 자유·안정"],
+     ["환경","자연재해·사막화·오염","쾌적한 환경"],
+     ["사회","교육·의료 부족","좋은 교육·의료 시설"]
+   ]}},
+  {t:"5. 인구 문제와 대책",
+   table:{head:["구분","선진국","개발도상국"],rows:[
+     ["주요 문제","저출산·고령화","인구 과잉·식량 부족"],
+     ["원인","경제적 부담·가치관 변화","의료 발달로 사망률↓, 출생률 여전히 높음"],
+     ["경제 영향","생산 인구↓·사회 보장 부담↑","식량·주택·교육 부족"],
+     ["대책","출산 장려·이민 확대·노인 취업 지원","가족 계획·경제 발전·교육 확대"]
+   ]},
+   highlight:"한국 저출산 원인: 높은 교육·주거비, 여성 경력 단절, 불안정 고용, 가치관 변화(비혼·만혼 증가)"}
+]},
+
+{u:8,title:"사람이 만든 삶터, 도시",sections:[
+  {t:"1. 도시의 정의와 특성",
+   table:{head:["특성","내용"],rows:[
+     ["인구","고밀도 집중, 다양한 직종"],
+     ["산업","2차(제조)·3차(서비스) 산업 발달"],
+     ["토지 이용","집약적, 고층 건물, 지가 高"],
+     ["기능","행정·상업·교육·문화·교통 집중"],
+     ["생활양식","익명성·다양성, 대중 교통 의존"]
+   ]}},
+  {t:"2. 도시의 내부 구조",
+   items:["도심(CBD): 상업·업무·금융 기능 집중, 지가 최고, 주간 인구 > 야간 인구","부도심: 도심 기능 분산된 부차적 중심지","주거 지역: 도심 외곽, 직주 분리","공업 지역: 교통 요지, 도시 외곽 입지","공동화(도넛) 현상: 도심 지가↑ → 주거 기능 이탈 → 야간 인구 감소"],
+   table:{head:["현상","원인","결과"],rows:[
+     ["공동화 현상","도심 지가 상승","주거 인구 교외 이동, 야간 공동화"],
+     ["스프롤 현상","도시 인구·기능 팽창","도시 무질서 확산, 기반 시설 부족"],
+     ["교외화","도심 과밀, 교통 발달","위성 도시 성장, 대도시권 형성"],
+     ["역도시화","생활 수준↑, 교통 발달","도시 인구 → 농촌·중소 도시 이동"]
+   ]}},
+  {t:"3. 도시화 단계",
+   table:{head:["단계","특징","주요 현상"],rows:[
+     ["초기 도시화","농촌→도시 대규모 이동(이촌향도)","도시 인구 급증, 개발도상국 현재"],
+     ["가속 도시화","도시화율 50% 돌파","교통·주택 문제 심화"],
+     ["교외화","도심 과밀 해소, 교외 이동","위성 도시·신도시 건설"],
+     ["역도시화","도시 인구 감소","농촌·중소 도시 활성화, 선진국 일부"]
+   ]}},
+  {t:"4. 도시 문제와 해결",
+   table:{head:["문제","원인","해결 방안"],rows:[
+     ["주택 부족·빈민가","급격한 인구 유입","도시 재개발, 신도시 건설, 임대 주택 공급"],
+     ["교통 혼잡","인구 밀집, 자동차 증가","대중교통 확충, 혼잡 통행료, 자전거 도로"],
+     ["환경 오염","공장·자동차 배기가스","친환경 에너지, 녹지 확충, 환경 규제"],
+     ["열섬 현상","콘크리트·인공 열","도심 녹화, 바람길 조성, 반사 소재"],
+     ["슬럼 형성(개도국)","급속 도시화+빈곤","도시 재생, 기반 시설 투자"]
+   ]}},
+  {t:"5. 세계 도시와 미래 도시",
+   items:["세계 도시(Global City): 국제 금융·기업 본부·문화 집중 (뉴욕·런던·도쿄·서울)","메갈로폴리스: 여러 대도시가 연결된 거대 도시 연결망(미국 북동부 보스워시)","스마트 시티: ICT(빅데이터·AI·IoT)로 도시 문제 효율 해결, 지속 가능 도시","젠트리피케이션: 낙후 지역 재개발 → 기존 거주자(저소득층) 이주 → 지역 특색 상실"],
+   highlight:"지속 가능한 도시(SDGs): 경제 성장 + 사회 형평성 + 환경 보전의 균형. UN SDG 11번 목표"}
+]}
+];
+
+// ══════════════════════════════════════════════
+//  QUESTIONS (기본 + 고난도 대규모)
+// ══════════════════════════════════════════════
+const QS = [
+// ─── 단원 1: 인권과 헌법 기본 ───
+{u:1,d:0,q:"인권의 특성 중 '태어날 때부터 누구에게나 주어진다'는 것을 무엇이라 하는가?",o:["천부성","보편성","불가침성","항구성"],a:0,ex:"인권은 태어날 때부터 자연적으로 갖는 권리로, 이를 천부성이라 한다."},
+{u:1,d:0,q:"인권의 특성 중 '모든 인간에게 동등하게 적용된다'는 것은?",o:["천부성","보편성","불가침성","항구성"],a:1,ex:"보편성은 인종·성별·국적·종교에 관계없이 모든 인간에게 동등하게 적용되는 특성이다."},
+{u:1,d:0,q:"1948년 유엔이 채택한 현대 인권의 국제적 기준이 된 문서는?",o:["마그나카르타","권리장전","세계 인권 선언","프랑스 인권 선언"],a:2,ex:"세계 인권 선언(UDHR)은 1948년 유엔 총회에서 채택된 현대 인권의 국제적 기준이다."},
+{u:1,d:0,q:"'신체의 자유, 양심의 자유, 표현의 자유' 등이 속하는 기본권은?",o:["평등권","자유권","사회권","참정권"],a:1,ex:"자유권은 국가 권력의 간섭 없이 자유롭게 생활할 수 있는 권리이다."},
+{u:1,d:0,q:"'인간다운 생활을 보장받을 권리'로 국가의 적극적 역할이 요구되는 기본권은?",o:["자유권","참정권","사회권","청구권"],a:2,ex:"사회권은 교육받을 권리, 근로의 권리, 사회 보장을 받을 권리 등을 포함한다."},
+{u:1,d:0,q:"국민이 선거·피선거·국민 투표 등으로 국가 의사 결정에 참여하는 권리는?",o:["평등권","청구권","사회권","참정권"],a:3,ex:"참정권에는 선거권, 피선거권, 국민 투표권, 공무 담임권 등이 포함된다."},
+{u:1,d:0,q:"기본권이 침해되었을 때 국가에 구제를 요청할 수 있는 수단적 권리는?",o:["청구권","사회권","자유권","평등권"],a:0,ex:"청구권은 다른 기본권 보장을 위한 수단적 권리로 재판 청구권이 대표적이다."},
+{u:1,d:0,q:"헌법이 보장하는 평등권의 정확한 의미는?",o:["모든 면에서 완전히 동일하게 대우","합리적 이유 없이 차별받지 않는 것","결과의 완전한 평등 실현","재산에 따른 동등한 권리"],a:1,ex:"평등권은 합리적 이유 없는 차별을 금지하는 것으로, 합리적 차등은 허용된다."},
+{u:1,d:0,q:"노동자의 단결권·단체 교섭권·단체 행동권을 합쳐 무엇이라 하는가?",o:["노동 3권","사회 3권","경제 3권","시민 3권"],a:0,ex:"노동 3권(노동 기본권)은 헌법이 보장하는 노동자의 핵심 권리로 사회권에 해당한다."},
+{u:1,d:0,q:"국가 인권 위원회에 인권 침해를 신고하는 절차는?",o:["소송","진정","탄핵 소추","헌법 소원"],a:1,ex:"국가 인권 위원회에는 진정을 신청하여 인권 침해 조사·구제 권고를 받을 수 있다."},
+{u:1,d:0,q:"공권력에 의해 기본권이 침해된 경우 헌법재판소에 제기하는 것은?",o:["행정 소송","헌법 소원","민사 소송","국정 감사"],a:1,ex:"헌법 소원은 공권력에 의해 기본권을 침해당한 국민이 헌법재판소에 직접 제기한다."},
+{u:1,d:0,q:"헌법 제10조 '인간으로서의 존엄과 가치'는 무엇의 근거가 되는가?",o:["특정 권리만의 근거","모든 기본권의 최고 이념적 근거","사회권만의 근거","참정권만의 근거"],a:1,ex:"헌법 제10조는 모든 기본권의 최고 이념적 근거가 되는 포괄적 권리이다."},
+{u:1,d:0,q:"시민 혁명(17~18세기)이 인권 역사에서 갖는 의의는?",o:["국왕의 권력 강화","신분제 폐지와 자유·평등 이념 확립","국제 무역 확대","군사력 강화"],a:1,ex:"17~18세기 시민 혁명은 절대 왕정을 타도하고 자유·평등을 기반으로 한 근대 인권 사상을 확립했다."},
+{u:1,d:0,q:"장애인 차별 금지법이 제정된 이유와 관련된 평등 개념은?",o:["형식적 평등","실질적 평등","절대적 평등","비례적 평등"],a:1,ex:"실질적 평등은 불평등한 처지에 있는 사람에게 차등 지원하여 실제 기회의 평등을 실현하는 것이다."},
+{u:1,d:0,q:"영국에서 1215년 왕의 권력을 제한하고 국민의 권리를 명시한 최초의 문서는?",o:["마그나카르타","권리장전","세계 인권 선언","미국 독립 선언"],a:0,ex:"마그나카르타(대헌장)는 1215년 영국에서 왕의 권력을 제한하고 귀족과 국민의 권리를 명시한 최초의 인권 문서이다."},
+{u:1,d:0,q:"인권 침해 구제 기관 중 법원을 통한 구제 방법은?",o:["진정","청원","소송","탄핵"],a:2,ex:"인권이 침해된 경우 법원에 소송을 제기하여 사법적 구제를 받을 수 있다."},
+{u:1,d:0,q:"인권의 특성 중 '인권은 영구적으로 지속되며 포기할 수 없다'는 것은?",o:["천부성","보편성","불가침성","항구성"],a:3,ex:"항구성은 인권이 시간이 지나도 소멸하지 않고 영구적으로 지속되는 특성이다."},
+{u:1,d:0,q:"헌법상 기본권 중 교육받을 권리는 어느 유형에 속하는가?",o:["자유권","참정권","사회권","청구권"],a:2,ex:"교육받을 권리는 국가의 적극적 보장이 필요한 사회권에 해당한다(헌법 제31조)."},
+{u:1,d:0,q:"적법한 절차 없이 체포·구속되지 않을 권리를 보장하는 제도는?",o:["영장주의","탄핵 제도","국민 소환","청원 제도"],a:0,ex:"영장주의는 체포·구속·압수·수색 시 반드시 법원이 발부한 영장이 있어야 함을 규정한다."},
+{u:1,d:0,q:"기본권 제한의 한계로 헌법 제37조 2항이 규정하는 것은?",o:["국가 이익을 위해 언제든 제한 가능","국가 안전보장·질서 유지·공공복리 목적, 본질적 내용 침해 불가","다수결 결정 시 제한 가능","대통령 명령으로 제한 가능"],a:1,ex:"기본권은 국가 안전보장·질서 유지·공공복리를 위해 필요한 경우에 한해 제한하되 본질적 내용은 절대 침해 불가이다."},
+{u:1,d:0,q:"자신에게 불리한 진술을 거부할 수 있는 권리(진술 거부권)를 달리 부르는 말은?",o:["묵비권","청원권","생존권","저항권"],a:0,ex:"묵비권(진술 거부권)은 형사 절차에서 자신에게 불리한 진술을 강요당하지 않을 권리이다."},
+
+// ─── 단원 1: 인권과 헌법 고난도 ───
+{u:1,d:1,q:"과잉 금지 원칙(비례의 원칙)의 4가지 요소를 모두 올바르게 나열한 것은?",o:["목적의 정당성·방법의 적정성·피해의 최소성·법익의 균형성","목적의 합리성·수단의 필요성·결과의 공정성·절차의 적법성","침해의 최소성·이익의 비례성·수단의 유일성·목적의 공익성","수단의 적절성·시행의 신속성·피해의 회복성·이익의 최대성"],a:0,ex:"과잉 금지 원칙: ①목적의 정당성(정당한 목적) ②방법의 적정성(적합한 수단) ③피해의 최소성(침해 최소) ④법익의 균형성(공익>사익)"},
+{u:1,d:1,q:"'콩코드 오류(매몰 비용 오류)'와 유사하게 기본권 제한에서 발생할 수 있는 문제는?",o:["이미 시행된 제한 정책을 비용이 아까워 계속 유지하는 것","목적이 정당하면 어떤 수단도 허용하는 것","다수결만으로 소수 기본권을 제한하는 것","경제 효율을 위해 자유권을 폐기하는 것"],a:0,ex:"정책의 매몰 비용(이미 투자된 자원) 때문에 위헌적 제한을 계속 유지하는 것은 합리적이지 않다."},
+{u:1,d:1,q:"사회권이 자유권과 다른 가장 본질적인 특성은?",o:["사회권은 외국인에게도 적용된다","사회권은 국가의 적극적 급부(제공) 행위를 요구한다","사회권은 자유권보다 더 중요하다","사회권은 헌법에 명시되어 있지 않다"],a:1,ex:"자유권은 국가가 '하지 말아야 할' 소극적 의무를 부과하지만, 사회권은 국가가 '해야 할' 적극적 급부 의무를 부과한다."},
+{u:1,d:1,q:"형식적 평등과 실질적 평등의 관계로 옳은 설명은?",o:["항상 형식적 평등이 우선한다","실질적 평등 달성을 위해 형식적 차별(차등 지원)이 정당화될 수 있다","두 개념은 완전히 같은 의미이다","실질적 평등은 헌법에 위배된다"],a:1,ex:"약자에 대한 우대 조치(적극적 차별 시정 조치)는 실질적 평등 달성을 위한 합리적 차등으로 정당화된다."},
+{u:1,d:1,q:"국가 인권 위원회가 법원과 구별되는 핵심 특성은?",o:["국가 인권 위원회도 강제 집행권을 보유한다","국가 인권 위원회는 조사·권고 기능을 하며 사법적 강제력이 없다","국가 인권 위원회는 형사 처벌을 부과할 수 있다","국가 인권 위원회는 행정부 소속이다"],a:1,ex:"국가 인권 위원회는 독립 기관으로 진정·조사·권고를 하지만, 법원과 달리 강제 집행권이 없다."},
+
+// ─── 단원 2: 헌법과 국가 기관 기본 ───
+{u:2,d:0,q:"국가의 최고 법으로 모든 법의 기초가 되는 것은?",o:["민법","형법","헌법","행정법"],a:2,ex:"헌법은 국가의 기본 원칙과 통치 구조, 국민의 기본권을 규정하는 최고 법규이다."},
+{u:2,d:0,q:"우리나라 헌법 제1조가 규정하는 국가 형태는?",o:["대한민국은 군주국","대한민국은 민주공화국","대한민국은 연방국","대한민국은 신정국"],a:1,ex:"헌법 제1조 1항: '대한민국은 민주공화국이다.'"},
+{u:2,d:0,q:"입법·행정·사법을 분리하여 권력 남용을 방지하는 원리는?",o:["권력 분립","국민 주권","복지 국가","법치주의"],a:0,ex:"권력 분립은 국가 권력을 입법·행정·사법으로 나누어 상호 견제·균형하게 하는 민주주의 원리이다."},
+{u:2,d:0,q:"우리나라 국회의원의 임기는?",o:["2년","4년","5년","6년"],a:1,ex:"국회의원의 임기는 4년이며 총선거로 선출된다."},
+{u:2,d:0,q:"우리나라 대통령의 임기와 중임 여부로 옳은 것은?",o:["4년 1회 중임 가능","5년 단임","6년 1회 중임 가능","4년 중임 제한 없음"],a:1,ex:"대통령의 임기는 5년이며 중임할 수 없다(단임제)."},
+{u:2,d:0,q:"국회가 행정부의 업무 집행을 매년 정기적으로 조사하는 권한은?",o:["국정 감사","탄핵 소추","예산 심의","조약 동의"],a:0,ex:"국회는 매년 국정 감사를 통해 행정부의 업무 집행을 조사하고 견제한다."},
+{u:2,d:0,q:"대통령이 국회가 의결한 법률안에 이의가 있을 때 행사하는 권한은?",o:["법률안 거부권(재의 요구권)","탄핵 소추권","국회 해산권","긴급 명령권"],a:0,ex:"대통령은 국회가 의결한 법률안에 이의가 있을 때 국회에 재의를 요구할 수 있다."},
+{u:2,d:0,q:"법관이 외부 압력 없이 헌법과 법률, 양심에 따라 독립적으로 심판해야 하는 이유는?",o:["법관의 편의를 위해","공정한 재판 보장을 위해","판결 속도 향상을 위해","비용 절감을 위해"],a:1,ex:"사법부의 독립은 어떤 압력이나 간섭 없이 공정한 재판이 이루어지도록 보장하기 위한 것이다."},
+{u:2,d:0,q:"헌법재판소의 권한이 아닌 것은?",o:["위헌 법률 심판","탄핵 심판","권한 쟁의 심판","일반 형사 재판"],a:3,ex:"헌법재판소는 위헌·탄핵·권한 쟁의·헌법 소원·정당 해산을 담당하며, 일반 형사 재판은 법원의 역할이다."},
+{u:2,d:0,q:"국가의 세입·세출 결산 검사와 국가 기관 직무 감찰을 담당하는 기관은?",o:["감사원","법원","헌법재판소","국민 권익 위원회"],a:0,ex:"감사원은 국가의 세입·세출 결산 검사와 국가 기관의 직무 감찰을 담당하는 행정부 소속 기관이다."},
+{u:2,d:0,q:"대법원이 담당하는 재판은?",o:["1심 재판","2심(항소심) 재판","최종심(상고심) 재판","헌법 소원"],a:2,ex:"대법원은 최고 사법 기관으로 3심(상고심)을 담당하며 법률 심(法律審)으로서 최종 판결을 내린다."},
+{u:2,d:0,q:"지방의회의 주요 기능은?",o:["지방 세금 직접 징수","지방 조례 제정 및 예산 심의","지방 행정 집행","지방 경찰 운영"],a:1,ex:"지방의회는 지방 자치 단체의 조례를 제정하고 예산을 심의하는 입법 기관이다."},
+{u:2,d:0,q:"법치주의의 핵심 의미로 가장 적절한 것은?",o:["다수결로 모든 것을 결정한다","국가 권력도 법에 근거하여 행사되어야 한다","강자가 법을 만든다","법은 특정 계층을 위한 것이다"],a:1,ex:"법치주의는 국가 권력도 법에 의해 제한되며 모든 국가 작용이 법에 근거해야 함을 의미한다."},
+{u:2,d:0,q:"1심 법원 판결에 불복하여 상급 법원에 재심을 구하는 것을 무엇이라 하는가?",o:["상고","항소","재심","이의 신청"],a:1,ex:"1심 판결에 불복하면 항소(2심), 2심 판결에 불복하면 상고(3심)를 제기할 수 있다."},
+{u:2,d:0,q:"헌법 개정을 위한 절차로 옳은 것은?",o:["대통령 단독 결정","국회 단순 과반수 의결","국회 재적의원 2/3 이상 찬성 후 국민 투표","국무회의 의결만으로 가능"],a:2,ex:"헌법 개정은 국회 재적의원 2/3 이상 찬성 의결 후 국민 투표로 확정된다."},
+{u:2,d:0,q:"국무회의의 성격으로 옳은 것은?",o:["국회의 최고 심의 기관","행정부의 최고 심의 기관","사법부의 최고 기관","헌법재판소 산하 기관"],a:1,ex:"국무회의는 행정부의 중요 정책을 심의하는 최고 심의 기관으로, 대통령이 의장이다."},
+{u:2,d:0,q:"지방 자치의 핵심 특성으로 옳은 것은?",o:["지방 정부가 헌법을 독자적으로 제정","지역 주민이 직접 또는 대표를 통해 지역 문제 결정","중앙 정부가 모든 지방 사무 처리","지방의회가 법원 역할도 수행"],a:1,ex:"지방 자치는 지역 주민이 직접 또는 대표를 통해 지역 문제를 스스로 결정·처리하는 제도이다."},
+{u:2,d:0,q:"대통령이 외국과 중요 조약을 체결할 때 동의가 필요한 기관은?",o:["헌법재판소","감사원","국회","대법원"],a:2,ex:"대통령이 중요한 조약을 체결하거나 선전 포고를 할 때는 국회의 동의를 얻어야 한다."},
+
+// ─── 단원 2: 고난도 ───
+{u:2,d:1,q:"국회의 법률안 거부권 재의결 요건과 탄핵 소추 요건을 바르게 연결한 것은?",o:["재의결: 재적 과반수 / 탄핵 발의: 재적 과반수, 의결: 재적 2/3","재의결: 재적 2/3 / 탄핵 발의: 재적 과반수, 의결: 재적 과반수","재의결: 재적 2/3 / 탄핵 발의: 재적 1/3, 의결: 재적 2/3","재의결: 재적 과반수 / 탄핵 발의: 재적 1/4, 의결: 재적 과반수"],a:0,ex:"대통령 거부권 극복 재의결: 재적 2/3 이상. 탄핵 소추: 재적 과반수 발의 + 재적 2/3 이상 찬성(대통령 경우)."},
+{u:2,d:1,q:"헌법재판소에서 위헌 법률 심판·탄핵 심판·헌법 소원 결정에 필요한 정족수는?",o:["재판관 과반수(5명 이상)","재판관 6명 이상 찬성","재판관 전원 일치","재판관 7명 이상"],a:1,ex:"위헌 법률·탄핵·헌법 소원 등 중요 심판은 재판관 9명 중 6명 이상이 찬성해야 결정된다."},
+{u:2,d:1,q:"권력 분립에서 사법부가 행정부를 견제하는 방법은?",o:["법률안 거부권 행사","행정 처분·명령의 위법성 심사(행정 재판)","예산안 심의·의결","국정 감사"],a:1,ex:"법원은 행정 소송을 통해 행정부의 위법한 처분이나 명령을 취소·무효화하여 행정부를 견제한다."},
+{u:2,d:1,q:"지방 자치 단체의 자치 입법권인 '조례'와 국회의 '법률'의 관계로 옳은 것은?",o:["조례가 법률보다 우선 적용된다","조례는 법령의 범위 안에서 제정 가능하며 법률에 위배되면 무효","조례와 법률은 동등한 효력","지방 조례는 전국에 적용된다"],a:1,ex:"조례는 지방 의회가 제정하는 자치 법규로, 법령(헌법·법률·명령)의 범위 안에서만 효력을 갖는다."},
+{u:2,d:1,q:"대통령의 사면권 행사에 대한 제한으로 옳은 것은?",o:["대통령이 자유롭게 단독 행사 가능","일반 사면은 국회 동의 필요","특별 사면은 헌법재판소 승인 필요","사면권은 사법부의 영역이다"],a:1,ex:"일반 사면은 광범위한 영향을 미치므로 국회의 동의를 요하며, 특별 사면은 대통령이 단독으로 행사할 수 있다."},
+
+// ─── 단원 3: 경제생활과 선택 기본 ───
+{u:3,d:0,q:"어떤 것을 선택했을 때 포기한 대안 중 가장 가치 있는 것은?",o:["명시적 비용","기회비용","매몰 비용","한계 비용"],a:1,ex:"기회비용은 선택으로 인해 포기한 대안들 중 가장 가치가 큰 것이다."},
+{u:3,d:0,q:"이미 지출하여 회수 불가능한 비용을 무엇이라 하는가?",o:["기회비용","매몰 비용","한계 비용","고정 비용"],a:1,ex:"매몰 비용은 이미 지출되어 회수할 수 없는 비용으로, 합리적 선택 시 고려하지 않아야 한다."},
+{u:3,d:0,q:"합리적 선택의 기준으로 옳은 것은?",o:["가장 비싼 것을 선택","편익이 비용(기회비용 포함)보다 크거나 같을 때 선택","남들이 하는 것을 따라 함","충동적으로 선택"],a:1,ex:"합리적 선택은 편익이 기회비용을 포함한 모든 비용보다 크거나 같을 때 선택하는 것이다."},
+{u:3,d:0,q:"가계의 주요 경제 활동으로 옳은 것은?",o:["재화와 서비스 생산","생산 요소 제공 + 소비","세금 징수·지출","화폐 발행"],a:1,ex:"가계는 기업에 노동·자본·토지 등 생산 요소를 제공하고 임금·이자·지대를 얻어 소비한다."},
+{u:3,d:0,q:"기업의 주요 경제 활동은?",o:["세금 납부","재화와 서비스 생산·판매","화폐 발행","법률 제정"],a:1,ex:"기업은 생산 요소를 결합하여 재화와 서비스를 생산하고 이를 판매하여 이윤을 추구한다."},
+{u:3,d:0,q:"희소성이란 무엇인가?",o:["재화가 전혀 없는 상태","사람의 욕구에 비해 자원이 부족한 상태","자원이 무한한 상태","재화가 넘쳐나는 상태"],a:1,ex:"희소성은 인간의 욕구는 무한하나 이를 충족시킬 자원은 유한하여 발생하는 부족 현상이다."},
+{u:3,d:0,q:"경제 문제가 발생하는 근본 원인은?",o:["인구 증가","자원의 희소성","기술 부족","정부 실패"],a:1,ex:"모든 경제 문제는 인간의 무한한 욕구에 비해 자원이 희소하다는 데서 비롯된다."},
+{u:3,d:0,q:"다음 중 재화(유형)에 해당하는 것은?",o:["이발 서비스","의료 서비스","스마트폰","강의"],a:2,ex:"재화는 형태가 있는 유형의 상품이며, 스마트폰이 대표적이다. 이발·의료·강의는 서비스이다."},
+{u:3,d:0,q:"공공재의 두 가지 특성은?",o:["배제성과 경합성","비배제성과 비경합성","배제성과 비경합성","비배제성과 경합성"],a:1,ex:"공공재는 대가를 지불하지 않아도 소비를 막을 수 없고(비배제성), 한 사람이 소비해도 다른 사람의 소비가 줄지 않는(비경합성) 특성을 갖는다."},
+{u:3,d:0,q:"시장 경제 체제의 핵심 특징은?",o:["국가가 생산량 결정","개인과 기업의 자유로운 경제 활동 + 가격 기구 자원 배분","모든 재산이 공유","가격이 정부에 의해 통제"],a:1,ex:"시장 경제 체제는 사유 재산권과 자유로운 경제 활동을 보장하며 가격 기구를 통해 자원을 배분한다."},
+{u:3,d:0,q:"계획 경제 체제의 핵심 특징은?",o:["시장 가격이 자원 배분","사유 재산 보장","국가가 생산·분배를 중앙에서 계획·통제","기업이 자유 경쟁"],a:2,ex:"계획 경제 체제는 국가가 생산과 분배를 중앙에서 계획하고 통제하는 경제 체제이다."},
+{u:3,d:0,q:"기업가 정신이란?",o:["이윤만 추구하는 태도","불확실성을 감수하고 혁신과 위험을 감내하는 도전적 자세","정부 지시에 따르는 것","주주 이익만 보호하는 것"],a:1,ex:"기업가 정신은 불확실성 속에서도 혁신적 아이디어로 새로운 가치를 창출하고 위험을 감내하는 태도이다."},
+{u:3,d:0,q:"소득에서 소비를 제외한 나머지를 무엇이라 하는가?",o:["투자","저축","세금","부채"],a:1,ex:"저축 = 소득 - 소비. 미래를 위해 현재 소비를 줄인 부분이다."},
+{u:3,d:0,q:"생산 요소 중 인간의 정신적·육체적 노력은?",o:["자본","노동","토지","기업가 정신"],a:1,ex:"노동은 인간이 재화와 서비스 생산에 투입하는 정신적·육체적 활동이다."},
+{u:3,d:0,q:"다음 중 외부 불경제(부정적 외부 효과)의 예로 옳은 것은?",o:["과수원 옆 양봉업자 수혜","공장 매연으로 인한 주민 피해","공원 조성으로 지가 상승","예방 접종으로 사회 전체 이익"],a:1,ex:"외부 불경제는 생산·소비가 제3자에게 비용을 부담시키는 것으로, 공장 매연·소음이 대표적이다."},
+
+// ─── 단원 3: 고난도 ───
+{u:3,d:1,q:"'절약의 역설(저축의 역설)'이 발생하는 논리로 옳은 것은?",o:["저축↑ → 이자율↓ → 소비↑","모든 가계가 저축↑ → 총소비↓ → 기업 수입↓ → 소득↓ → 저축 실제로는 증가 못 함","저축↑ → 물가↑ → 실질 저축↓","저축↑ → 투자↑ → 경기↑"],a:1,ex:"개별적으로는 합리적인 저축 증가가 사회 전체적으로는 소비 감소 → 경기 침체를 가져올 수 있다는 '구성의 오류' 사례이다."},
+{u:3,d:1,q:"기회비용을 구성하는 두 요소가 바르게 연결된 것은?",o:["명시적 비용 + 매몰 비용","명시적 비용 + 암묵적 비용(포기한 이득)","매몰 비용 + 한계 비용","고정 비용 + 변동 비용"],a:1,ex:"기회비용 = 명시적 비용(실제 지출액) + 암묵적 비용(선택으로 포기한 최선 대안의 가치)이다."},
+{u:3,d:1,q:"시장 실패가 발생하는 원인이 아닌 것은?",o:["독점·과점","공공재 문제","외부 효과","완전 경쟁 시장"],a:3,ex:"시장 실패는 독점·외부 효과·공공재·정보 비대칭 등으로 발생하며, 완전 경쟁은 오히려 시장이 효율적으로 작동하는 이상적 상태이다."},
+{u:3,d:1,q:"외부 경제(긍정적 외부 효과)에 대한 정부의 적절한 정책은?",o:["세금 부과(피구세)","보조금 지급(사회적 최적 수준까지 공급 유도)","가격 상한제 도입","수입 관세 부과"],a:1,ex:"외부 경제는 사회적 편익이 사적 편익보다 크므로 보조금을 지급하여 과소 공급을 보완해야 한다."},
+{u:3,d:1,q:"정보 비대칭 문제의 사례로 가장 적절한 것은?",o:["독점 기업의 가격 설정","중고차 시장에서 판매자가 구매자보다 차량 상태를 더 잘 아는 것","공공재의 비배제성","외부 불경제"],a:1,ex:"정보 비대칭은 시장 참여자 간 정보 격차로 발생하는 시장 실패로, 중고차 시장(레몬 시장 문제)이 대표적 사례이다."},
+
+// ─── 단원 4: 시장 경제와 가격 기본 ───
+{u:4,d:0,q:"가격이 오르면 공급량은 어떻게 변하는가? (공급 법칙)",o:["감소","변화 없음","증가","두 배"],a:2,ex:"가격과 공급량은 정비례 관계이다. 가격이 오르면 공급자는 더 많이 공급하려 한다."},
+{u:4,d:0,q:"가격이 오를 때 소비자의 수요량은? (수요 법칙)",o:["증가","감소","변화 없음","두 배"],a:1,ex:"가격과 수요량은 반비례 관계이다. 가격이 오르면 소비자는 수요량을 줄인다."},
+{u:4,d:0,q:"수요 곡선의 모양은?",o:["우상향","우하향","수평","수직"],a:1,ex:"수요 곡선은 가격 상승 시 수요량이 감소하는 역의 관계를 나타내므로 우하향한다."},
+{u:4,d:0,q:"공급 곡선의 모양은?",o:["우상향","우하향","수평","수직"],a:0,ex:"공급 곡선은 가격 상승 시 공급량이 증가하는 정의 관계를 나타내므로 우상향한다."},
+{u:4,d:0,q:"시장에서 수요량과 공급량이 일치하여 가격이 안정되는 상태는?",o:["초과 공급","초과 수요","균형","독점"],a:2,ex:"균형 상태는 수요량=공급량이 되어 가격이 더 이상 변동하지 않는 안정된 상태이다."},
+{u:4,d:0,q:"시장 가격이 균형 가격보다 높을 때 나타나는 현상은?",o:["초과 수요","초과 공급","균형 유지","가격 상승"],a:1,ex:"가격이 균형보다 높으면 공급량이 수요량을 초과하는 초과 공급(재고 누적)이 발생하고 가격은 하락 압력을 받는다."},
+{u:4,d:0,q:"소비자 소득이 증가하면 정상재의 수요는?",o:["감소","변화 없음","증가","공급 감소"],a:2,ex:"소득이 늘면 소비자는 더 많은 정상재를 구매하려 하므로 수요가 증가한다(수요 곡선 우이동)."},
+{u:4,d:0,q:"대체재란?",o:["함께 소비되는 재화","서로 대신할 수 있는 재화","반드시 함께 사용해야 하는 재화","가격이 같은 재화"],a:1,ex:"대체재는 버터와 마가린, 콜라와 사이다처럼 서로 비슷한 효용을 가져 대신 사용할 수 있는 재화이다."},
+{u:4,d:0,q:"보완재의 예로 옳은 것은?",o:["콜라와 사이다","커피와 녹차","자동차와 휘발유","쌀과 밀"],a:2,ex:"보완재는 자동차와 휘발유, 프린터와 잉크처럼 함께 사용할 때 효용이 커지는 재화이다."},
+{u:4,d:0,q:"생산 비용이 감소하면 공급 곡선은 어떻게 이동하는가?",o:["왼쪽(공급 감소)","오른쪽(공급 증가)","이동 없음","수직 이동"],a:1,ex:"생산 비용 감소 → 이윤 증가 → 더 많이 공급 → 공급 곡선 오른쪽 이동."},
+{u:4,d:0,q:"균형 가격 이하로 가격 상한제를 설정할 때 나타나는 현상은?",o:["초과 공급, 가격 상승","초과 수요(품귀 현상), 암시장 가능","균형 유지","공급 증가"],a:1,ex:"가격 상한제로 가격이 균형 이하로 고정되면 수요량>공급량인 초과 수요가 발생한다."},
+{u:4,d:0,q:"가격 하한제의 대표적 사례는?",o:["전기세 상한","아파트 분양가 제한","최저 임금제","약품 가격 통제"],a:2,ex:"가격 하한제는 최저 가격을 설정하는 것으로, 노동 시장의 최저 임금제가 대표적이다."},
+{u:4,d:0,q:"가격 기구(가격 메커니즘)의 핵심 기능은?",o:["정부 계획에 따른 자원 배분","가격 변화 신호를 통한 효율적 자원 배분","국가가 소비를 결정","독점 기업 보호"],a:1,ex:"가격 기구는 가격이 오르내리는 신호를 통해 자원이 수요가 많은 곳에 효율적으로 배분되게 한다."},
+{u:4,d:0,q:"시장에서 초과 수요(품귀)가 발생할 때 가격의 변동 방향은?",o:["하락","상승","변화 없음","폭락"],a:1,ex:"초과 수요(수요량>공급량)가 발생하면 가격 상승 압력이 작용하여 균형 가격으로 수렴한다."},
+{u:4,d:0,q:"소득이 증가할 때 수요가 감소하는 재화는?",o:["정상재","필수재","열등재","보완재"],a:2,ex:"열등재는 소득이 증가할 때 수요가 오히려 감소하는 재화이다(예: 저가 라면, 대중 교통)."},
+
+// ─── 단원 4: 고난도 ───
+{u:4,d:1,q:"콜라(A)와 사이다(B)가 대체재일 때, 콜라 가격이 상승하면 사이다 시장에서 나타나는 변화는?",o:["사이다 공급 곡선 우이동","사이다 수요 곡선 우이동, 균형 가격·거래량 증가","사이다 수요 곡선 좌이동, 균형 가격·거래량 감소","사이다 공급 곡선 좌이동"],a:1,ex:"대체재 A 가격↑ → A 수요량↓ → 소비자가 B로 전환 → B 수요 곡선 우이동 → B 균형 가격·거래량 상승."},
+{u:4,d:1,q:"자동차(A)와 휘발유(B)가 보완재일 때, 자동차 가격이 하락하면 휘발유 시장 변화는?",o:["휘발유 공급 증가","휘발유 수요 감소","휘발유 수요 증가(수요 곡선 우이동)","변화 없음"],a:2,ex:"보완재 A 가격↓ → A 수요 증가 → A와 함께 소비하는 B 수요도 증가 → B 수요 곡선 우이동."},
+{u:4,d:1,q:"외부 불경제를 해결하기 위해 부과하는 세금을 무엇이라 하는가?",o:["부가가치세","피구세(교정 세금)","소득세","관세"],a:1,ex:"피구세(Pigouvian tax)는 외부 불경제의 사회적 비용을 가격에 반영시켜 사회적 최적 생산량으로 유도하는 교정 세금이다."},
+{u:4,d:1,q:"최저 임금제를 균형 임금 이상으로 설정할 때 노동 시장에서 나타나는 결과는?",o:["노동 초과 수요(구인난)","노동 초과 공급(실업 발생 가능)","노동 시장 균형 유지","임금 하락"],a:1,ex:"최저 임금을 균형 임금 이상으로 설정하면 노동 공급량>수요량인 초과 공급 → 취업 못 하는 노동자 발생 가능."},
+{u:4,d:1,q:"완전 경쟁 시장과 독점 시장을 비교할 때 독점 시장의 문제점은?",o:["제품 가격이 낮아 소비자 이익","균형 가격보다 높은 가격·적은 공급량으로 사회적 후생 손실","기술 혁신 촉진","소비자 선택 확대"],a:1,ex:"독점 기업은 가격 결정력을 갖고 균형보다 높은 가격·적은 공급량을 설정 → 소비자 잉여 감소 + 사회적 손실 발생."},
+
+// ─── 단원 5: 국민 경제와 국제 거래 기본 ───
+{u:5,d:0,q:"일정 기간 한 나라 영토 내 생산된 모든 최종 재화·서비스의 시장 가치 합계는?",o:["GNP","GDP","CPI","HDI"],a:1,ex:"GDP(국내총생산)는 일정 기간 한 나라 영토 안에서 생산된 최종 재화·서비스의 시장 가치 합계이다."},
+{u:5,d:0,q:"물가가 지속적으로 오르는 현상은?",o:["디플레이션","스태그플레이션","인플레이션","리플레이션"],a:2,ex:"인플레이션은 물가 수준이 지속적으로 상승하는 현상으로 화폐 가치가 하락한다."},
+{u:5,d:0,q:"경제 활동 인구 중 일자리를 구하지 못한 사람의 비율은?",o:["경제 활동 참가율","취업률","실업률","고용률"],a:2,ex:"실업률 = (실업자 수 / 경제 활동 인구) × 100으로 계산한다."},
+{u:5,d:0,q:"경기가 침체될 때 정부가 취하는 확대 재정 정책은?",o:["세금 인상, 정부 지출 감소","세금 인하, 정부 지출 증가","기준 금리 인상","화폐 공급 감소"],a:1,ex:"경기 침체 시 정부는 세금을 낮추고 지출을 늘리는 확대 재정 정책으로 총수요를 늘려 경기를 부양한다."},
+{u:5,d:0,q:"중앙은행(한국은행)이 금리를 인상하면 나타나는 주요 효과는?",o:["소비·투자 증가로 경기 부양","소비·투자 감소로 물가 상승 억제","화폐 공급 증가","실업률 감소"],a:1,ex:"금리 인상 → 대출 비용↑ → 소비·투자 감소 → 총수요 감소 → 물가 상승 억제."},
+{u:5,d:0,q:"국제 무역에서 비교 우위 이론이 의미하는 것은?",o:["절대적으로 우수한 재화만 수출","상대적으로 기회비용이 낮은 재화에 특화하여 교역","모든 재화를 자급자족","관세 없이 모든 재화를 수입"],a:1,ex:"비교 우위론: 상대적으로 낮은 기회비용으로 생산할 수 있는 재화에 특화·교역하면 양국 모두 이익을 본다."},
+{u:5,d:0,q:"환율이 상승(원화 약세)하면 우리나라 수출에 미치는 영향은?",o:["수출품 달러 가격↑ → 불리","달러 표시 수출품 가격↓ → 수출 유리","수입이 늘어남","무역 적자 심화"],a:1,ex:"환율 상승(원화↓) → 외국인 입장에서 우리나라 상품이 저렴해짐 → 수출 경쟁력↑."},
+{u:5,d:0,q:"FTA(자유 무역 협정)의 주요 내용은?",o:["관세를 높여 자국 산업 보호","관세 철폐·무역 장벽 완화로 자유 무역 확대","이민을 허용하는 협정","군사 동맹 체결"],a:1,ex:"FTA는 두 나라 이상이 관세·비관세 장벽을 낮추거나 없애 무역을 자유화하는 협정이다."},
+{u:5,d:0,q:"소비자 물가 지수(CPI)의 의미는?",o:["생산자 비용 변화","가계가 자주 구매하는 재화·서비스의 가격 변동 측정","주가 지수","부동산 가격 지수"],a:1,ex:"소비자 물가 지수(CPI)는 가계의 생계비 변화를 측정하는 대표적 물가 지표이다."},
+{u:5,d:0,q:"인플레이션이 경제에 미치는 부정적 영향은?",o:["화폐 가치 상승","채무자에게 유리","고정 소득자의 실질 구매력 감소","저축 장려"],a:2,ex:"인플레이션은 화폐 가치를 떨어뜨려 월급·연금 등 고정 소득자의 실질 구매력을 감소시킨다."},
+{u:5,d:0,q:"경상 수지 흑자란?",o:["수입이 수출보다 많은 상태","수출이 수입보다 많아 외화가 유입되는 상태","외채가 늘어나는 상태","환율이 상승하는 상태"],a:1,ex:"경상 수지 흑자는 재화·서비스 거래 등 경상 거래에서 벌어들인 돈이 나간 돈보다 많은 상태이다."},
+{u:5,d:0,q:"자발적으로 더 나은 직장을 탐색하기 위해 이직 중에 발생하는 실업은?",o:["구조적 실업","계절적 실업","마찰적 실업","경기적 실업"],a:2,ex:"마찰적 실업은 자발적으로 직장을 탐색하는 과정에서 일시적으로 발생하는 실업이다."},
+{u:5,d:0,q:"국제 무역 분쟁을 해결하고 자유 무역을 촉진하는 국제기구는?",o:["UN","WTO","IMF","WHO"],a:1,ex:"WTO(세계 무역 기구)는 국제 무역 규범을 정하고 무역 분쟁을 조정하여 자유 무역을 촉진하는 국제기구이다."},
+{u:5,d:0,q:"물가 지속 하락(디플레이션)이 경제에 미치는 주요 영향은?",o:["채무자 유리","소비·투자 활성화","소비·투자 위축, 경기 침체 가능","화폐 가치 하락"],a:2,ex:"디플레이션은 가격이 더 내릴 것을 기대해 소비·투자를 미루게 하고 경기 침체를 심화시킬 수 있다."},
+
+// ─── 단원 5: 고난도 ───
+{u:5,d:1,q:"GDP에 포함되지 않는 것은?",o:["한국 기업이 한국에서 생산한 자동차","외국 기업이 한국 공장에서 생산한 반도체","한국인이 미국에서 생산한 서비스","한국 영토 내 외국인이 생산한 재화"],a:2,ex:"GDP는 영토 기준이다. 한국인이 미국에서 생산한 것은 미국 GDP에 포함되고 한국 GNP에 포함된다."},
+{u:5,d:1,q:"환율 하락(원화 강세)이 우리나라 경제에 미치는 복합적 영향은?",o:["수출 유리 + 수입 불리 + 물가 상승","수출 불리 + 수입 유리 + 물가 하락 압력","수출·수입 모두 유리","환율 변화가 무역에 미치는 영향 없음"],a:1,ex:"원화 강세(환율↓): 달러 표시 수출품 가격↑(수출 불리) + 수입품 원화 가격↓(수입 유리) + 수입 물가 하락 → 국내 물가 안정 효과."},
+{u:5,d:1,q:"비교 우위 이론에서 A국이 B국에 비해 모든 재화 생산에 절대 우위가 있을 때도 교역이 이익인 이유는?",o:["절대 우위가 없으면 무역 불가","A국과 B국이 각각 상대적으로 낮은 기회비용의 재화에 특화하면 양국 모두 소비 가능성이 확대되기 때문","무역으로 기술 전수가 이루어지므로","강대국이 약소국을 도와야 하므로"],a:1,ex:"절대 우위와 무관하게 비교 우위(기회비용 상대적으로 낮은 재화)에 따라 특화·교역하면 두 나라 모두 이익이다."},
+{u:5,d:1,q:"스태그플레이션이 일반적인 경기 대응 정책으로 해결하기 어려운 이유는?",o:["스태그플레이션은 자연 해소됨","경기 부양 정책(금리↓)은 물가를 더 올리고, 물가 억제 정책(금리↑)은 경기를 더 악화시키는 딜레마가 있기 때문","통화 정책이 효과 없는 상황이라서","재정 정책만으로 해결 가능하기 때문"],a:1,ex:"스태그플레이션(침체+인플레이션)은 경기 부양과 물가 억제가 상충하여 표준적 경기 대응 정책이 동시에 적용하기 어렵다."},
+{u:5,d:1,q:"마찰적 실업과 구조적 실업의 핵심 차이는?",o:["마찰적: 비자발적 / 구조적: 자발적","마찰적: 자발적·일시적 / 구조적: 비자발적·장기적, 직업 훈련 필요","마찰적: 경기 침체 원인 / 구조적: 계절 변화 원인","차이 없음, 동일한 개념"],a:1,ex:"마찰적 실업은 자발적·일시적(더 나은 직장 탐색), 구조적 실업은 산업 구조 변화로 기존 기술이 쓸모없어지는 비자발적·장기적 실업이다."},
+
+// ─── 단원 6: 국제 사회와 국제 정치 기본 ───
+{u:6,d:0,q:"국제 사회의 가장 큰 특성은?",o:["강력한 세계 정부 존재","강제력 있는 상위 기관 부재, 각 국가가 주권 보유","모든 국가가 평등한 군사력 보유","국제법이 국내법보다 항상 우선"],a:1,ex:"국제 사회에는 국가 간 분쟁을 강제로 해결할 수 있는 세계 정부가 존재하지 않는다."},
+{u:6,d:0,q:"유엔(UN)이 설립된 주요 목적은?",o:["국가 간 세금 조율","국제 평화와 안전 유지, 국제 협력 증진","세계 단일 통화 발행","세계 군대 운영"],a:1,ex:"유엔은 국제 평화와 안전 유지, 국가 간 협력 증진을 목적으로 1945년 설립된 최대 국제기구이다."},
+{u:6,d:0,q:"국제 사회에서 국가 외 새로운 행위자가 아닌 것은?",o:["다국적 기업","NGO(비정부기구)","국제기구","봉건 영주"],a:3,ex:"현대 국제 사회의 새로운 행위자는 다국적 기업, 국제기구, NGO 등이며, 봉건 영주는 근대 이전 개념이다."},
+{u:6,d:0,q:"국가들이 합의하여 체결하는 국제법의 주요 법원(法源)은?",o:["관습 국제법","조약","국제 판례","국제 도덕"],a:1,ex:"조약은 국가 간 서면 합의로 체결되는 문서로 현대 국제법의 가장 중요한 법원이다."},
+{u:6,d:0,q:"국제 분쟁의 평화적 해결 방법이 아닌 것은?",o:["외교 협상","중재","국제 사법 재판소 판결","군사적 침공"],a:3,ex:"평화적 해결 방법에는 외교 협상, 중재, 조정, ICJ 판결 등이 있다. 군사적 침공은 평화적 방법이 아니다."},
+{u:6,d:0,q:"세계화의 부정적 영향으로 옳지 않은 것은?",o:["선진국·개발도상국 경제 격차 심화","문화 획일화 위험","국가 간 상호의존 심화","초국경 환경 오염 확산"],a:2,ex:"국가 간 상호의존 심화는 세계화의 결과이지, 그 자체가 반드시 부정적인 것은 아니다."},
+{u:6,d:0,q:"기후 변화 대응을 위해 2015년 채택된 국제 협약은?",o:["NPT","파리 협정","WTO 협정","NATO"],a:1,ex:"파리 협정은 2015년 채택된 기후 변화 대응 국제 협약으로, 각국이 온실가스 감축 목표를 설정한다."},
+{u:6,d:0,q:"UN 안전보장이사회 상임이사국 5개국이 가지는 특권은?",o:["최대 분담금 납부","거부권(veto): 1개국 반대로도 결의 불성립","추가 투표권","군사력 사용 독점권"],a:1,ex:"UN 안보리 상임이사국(미·영·프·러·중)은 거부권을 보유하여 1개국 반대만으로도 안보리 결의를 무력화할 수 있다."},
+{u:6,d:0,q:"NGO(비정부기구)의 역할로 옳은 것은?",o:["군사 작전 수행","국가 법률 제정","인권·환경 등 국제 문제에서 시민 사회 의견 대변","조세 부과"],a:2,ex:"NGO는 그린피스·국제 앰네스티처럼 인권·환경·빈곤 등 국제 문제에서 시민 사회의 의견을 대변하는 비영리 단체이다."},
+{u:6,d:0,q:"핵 비확산 조약(NPT)의 목적은?",o:["핵무기 개발 지원","핵무기 확산 방지·핵군축 촉진","핵 에너지 개발 촉진","핵 실험 장려"],a:1,ex:"NPT는 핵무기를 보유한 국가가 더 늘어나는 것을 방지하고 핵군축을 촉진하기 위한 국제 조약이다."},
+{u:6,d:0,q:"유엔 난민 기구(UNHCR)의 주요 역할은?",o:["WTO 무역 분쟁 처리","난민 지위 인정·보호·지원","IMF 금융 지원","WHO 보건 사업"],a:1,ex:"UNHCR은 전쟁·박해 등으로 발생한 난민을 보호하고 지원하는 유엔 산하 기구이다."},
+{u:6,d:0,q:"지역 협력 기구의 대표적 사례는?",o:["UN","EU(유럽 연합)","WTO","IMF"],a:1,ex:"EU는 유럽 국가들이 경제·정치적 협력을 위해 만든 지역 통합 기구로 단일 통화(유로)도 사용한다."},
+{u:6,d:0,q:"냉전 체제의 핵심 특징은?",o:["미국과 소련의 직접 전면 전쟁","자본주의 진영(미국)과 공산주의 진영(소련) 간 이념적 대립","세계 통합 정부 수립","완전한 자유 무역 체제"],a:1,ex:"냉전은 2차 세계대전 후 미국 중심의 자본주의 진영과 소련 중심의 공산주의 진영 간 이념적·군사적 대립이다."},
+
+// ─── 단원 6: 고난도 ───
+{u:6,d:1,q:"국제 현실주의(realism)와 자유주의(liberalism)의 핵심 차이는?",o:["현실주의: 협력 강조 / 자유주의: 안보 강조","현실주의: 국가 이익·안보 우선, 힘의 논리 / 자유주의: 국제 제도·협력으로 평화 가능","현실주의: UN 지지 / 자유주의: UN 반대","차이 없음"],a:1,ex:"현실주의는 국가가 자국 이익과 안보를 최우선으로 행동한다고 보며, 자유주의는 국제기구·규범·상호의존이 평화를 가능하게 한다고 본다."},
+{u:6,d:1,q:"주권 평등 원칙에도 불구하고 UN 안보리에서 강대국 영향력이 큰 이유는?",o:["국제법이 강대국 편이라서","상임이사국 5개국만 거부권을 가져 실질적 의사결정력이 크기 때문","약소국이 스스로 포기해서","국제기구가 강대국을 지원해서"],a:1,ex:"주권 평등이 있지만 상임이사국만의 거부권 제도로 강대국이 안보리 결의를 단독으로 막을 수 있어 실질적 불평등이 존재한다."},
+{u:6,d:1,q:"세계화가 문화에 미치는 역설적 영향은?",o:["문화 다양성이 완전히 소멸된다","문화 교류가 활성화되는 동시에 강대국 문화 확산으로 문화 획일화 위험도 증가한다","문화 교류가 전혀 없다","전통 문화가 무조건 강화된다"],a:1,ex:"세계화는 문화 교류를 활성화하지만, 동시에 서구(특히 미국) 대중문화의 지배적 확산으로 지역 문화·전통이 소멸될 위험도 있다."},
+{u:6,d:1,q:"'안보 딜레마'란 무엇인가?",o:["국가가 안보를 위해 군비를 증강하면 상대국도 같이 증강하여 오히려 안보가 불안해지는 현상","국제기구가 안보 문제를 해결하지 못하는 것","국가 간 동맹 형성으로 세계 평화가 위협받는 것","핵무기 보유가 전쟁을 억제하는 것"],a:0,ex:"안보 딜레마: A국의 군비 증강 → B국 위협 인식 → B국도 군비 증강 → A국 더 위협 인식 → 군비 경쟁 악순환."},
+{u:6,d:1,q:"국제법의 효력 한계로 옳은 것은?",o:["국제법은 국내법보다 항상 우월하다","국제법 위반 시 강제 집행 수단이 제한적이어서 실효성이 떨어질 수 있다","국제법을 어기면 자동으로 군사 제재를 받는다","모든 국가가 국제법을 자발적으로 완전히 준수한다"],a:1,ex:"국내법과 달리 국제법은 강제 집행 기관이 없어 국가가 위반해도 제재 수단이 제한적이다."},
+
+// ─── 단원 7: 인구 변화와 인구 문제 기본 ───
+{u:7,d:0,q:"인구의 자연 증가를 계산하는 공식은?",o:["사망자 - 출생자","출생자 - 사망자","순이동 + 출생자","전체 인구 증가율"],a:1,ex:"자연 증가 = 출생자 수 - 사망자 수로 인구의 자연적 변동을 나타낸다."},
+{u:7,d:0,q:"선진국에서 주로 나타나는 인구 문제는?",o:["인구 폭발","높은 출생률","저출산·고령화","기아 문제"],a:2,ex:"선진국은 의료 발달로 평균 수명이 늘고 출산율이 낮아 저출산·고령화 문제가 심각하다."},
+{u:7,d:0,q:"개발도상국에서 주로 나타나는 인구 문제는?",o:["저출산","고령화","인구 과잉·식량 부족","인구 감소"],a:2,ex:"개발도상국은 높은 출생률로 인구가 빠르게 늘어 식량·주택·의료 등 자원 부족 문제가 심각하다."},
+{u:7,d:0,q:"한 여성이 가임 기간 동안 낳을 것으로 예상되는 평균 자녀 수는?",o:["연간 총 출생아 수","합계 출산율","인구 증가율","출산 가능 여성 수"],a:1,ex:"합계 출산율은 여성 1명이 15~49세 가임 기간 낳을 것으로 예측되는 평균 출생아 수이다."},
+{u:7,d:0,q:"유엔 기준으로 '고령화 사회'는 65세 이상 인구가 전체의 몇 % 이상인가?",o:["5%","7%","10%","14%"],a:1,ex:"유엔 기준으로 65세 이상 인구가 7% 이상이면 고령화 사회, 14% 이상이면 고령 사회, 20% 이상이면 초고령 사회이다."},
+{u:7,d:0,q:"인구 이동을 촉진하는 '배출 요인(push factor)'의 예는?",o:["좋은 일자리와 높은 임금","전쟁·기근·환경 오염·박해","관광 명소","쾌적한 기후"],a:1,ex:"배출 요인은 사람들이 살던 곳을 떠나게 만드는 요인으로 전쟁·빈곤·자연재해·박해 등이 있다."},
+{u:7,d:0,q:"사람들을 특정 지역으로 끌어당기는 '흡인 요인(pull factor)'의 예는?",o:["전쟁과 기근","사막화","좋은 일자리·교육·의료·생활 수준","환경 오염"],a:2,ex:"흡인 요인은 높은 임금·좋은 교육·의료 환경 등 사람들을 특정 지역으로 유인하는 긍정적 요인이다."},
+{u:7,d:0,q:"도시 인구 비중이 증가하는 현상을 무엇이라 하는가?",o:["고령화","도시화","역도시화","교외화"],a:1,ex:"도시화는 농촌 인구가 도시로 이동하여 전체 인구 중 도시 거주 인구 비율이 높아지는 현상이다."},
+{u:7,d:0,q:"피라미드형 인구 구조가 나타나는 지역의 특징은?",o:["저출산·고령화 심화","출생률·사망률 모두 높음, 젊은 층 많음","저출산·저사망률","모든 연령이 균등"],a:1,ex:"피라미드형 인구 구조는 출생률과 사망률이 모두 높은 개발도상국에서 주로 나타나며 젊은 층이 많다."},
+{u:7,d:0,q:"유엔 기준으로 '초고령 사회'는 65세 이상 인구가 몇 % 이상인가?",o:["7%","14%","20%","25%"],a:2,ex:"유엔 기준으로 65세 이상 인구가 20% 이상이면 초고령 사회로 분류된다."},
+{u:7,d:0,q:"저출산으로 인한 사회 경제적 문제로 옳은 것은?",o:["학교 인원 증가","생산 가능 인구 감소·사회 보장 부담 증가","주택 부족","식량 부족"],a:1,ex:"저출산은 미래 생산 가능 인구를 줄여 경제 활력을 떨어뜨리고 노인 부양 부담을 늘린다."},
+{u:7,d:0,q:"세계 인구가 급격히 증가하기 시작한 주요 원인은?",o:["전쟁 감소","의학 발달과 위생 향상으로 사망률 감소","출생률 증가","이민 증가"],a:1,ex:"18~19세기 이후 의학 발달과 위생 환경 개선으로 사망률이 크게 낮아지면서 세계 인구가 급격히 증가했다."},
+{u:7,d:0,q:"역피라미드형 인구 구조가 나타나는 지역의 특징은?",o:["젊은 층이 많고 노인 층이 적다","노인 층 비율이 높고 유소년 층이 적다","모든 연령이 균등하다","이민자가 많다"],a:1,ex:"역피라미드형 인구 구조는 저출산·고령화가 심화된 선진국에서 나타나며 노인 층이 크고 유소년 층이 작다."},
+{u:7,d:0,q:"우리나라 저출산의 주요 원인으로 가장 적절한 것은?",o:["의료 수준 부족","높은 교육·주거비와 경력 단절 우려","종교적 이유","외국인 이민 급증"],a:1,ex:"우리나라 저출산 원인으로 과도한 교육·주거 비용, 여성의 경력 단절 우려, 불안정한 고용 등이 꼽힌다."},
+
+// ─── 단원 7: 고난도 ───
+{u:7,d:1,q:"노령화 지수를 계산하는 공식으로 옳은 것은?",o:["65세 이상 인구 / 전체 인구 × 100","65세 이상 인구 / 0~14세 인구 × 100","15~64세 인구 / 65세 이상 인구 × 100","출생자 수 / 사망자 수 × 100"],a:1,ex:"노령화 지수 = 65세 이상 인구 ÷ 0~14세 인구 × 100으로, 유소년 100명당 노인 수를 나타낸다."},
+{u:7,d:1,q:"고령화가 국가 재정에 미치는 복합적 영향으로 옳은 것은?",o:["세금 수입↑ + 복지 지출↓ → 재정 흑자","세금 납부 생산 인구↓ + 노인 복지·의료 지출↑ → 재정 부담 증가","인구 고령화는 재정에 영향 없음","고령자 소비↑ → 세수↑ → 재정 건전"],a:1,ex:"고령화: 세금 내는 생산 인구 감소 + 연금·의료비 등 사회 보장 지출 증가 → 국가 재정에 이중 압박."},
+{u:7,d:1,q:"우리나라 고령화 속도가 세계에서 유난히 빠른 이유는?",o:["이민이 많아서","저출산(합계 출산율 급락)과 평균 수명 연장이 동시에 진행되기 때문","의료 기술이 부족해서","인구가 원래 적어서"],a:1,ex:"한국은 1970~80년대의 급격한 출산율 감소와 의료 발달로 인한 평균 수명 연장이 동시에 진행되어 세계 최빠른 고령화 속도를 보인다."},
+{u:7,d:1,q:"인구 과잉 국가에서 도시로의 급격한 이동이 야기하는 문제는?",o:["농촌 경제 발전","도시 슬럼 형성·교통 혼잡·기반 시설 부족","출생률 감소","고령화 심화"],a:1,ex:"개발도상국의 급속한 도시화는 충분한 주택·교통·위생 시설이 갖춰지지 않은 채 인구가 유입되어 슬럼·교통 혼잡 등을 야기한다."},
+{u:7,d:1,q:"저출산 해결을 위한 구조적·근본적 접근으로 가장 적절한 것은?",o:["출산 장려금 일시 지급으로 출산율 즉시 회복","교육·주거비 부담 완화, 일·가정 양립 환경 조성, 사회적 가치관 변화 지원","이민 확대로 인구 보충","노인 취업 확대로 생산 인구 보완"],a:1,ex:"저출산의 근본 원인(경제적 부담·경력 단절·가치관)을 해소하는 구조적 접근이 필요하다. 일시적 금전 지원만으로는 한계가 있다."},
+
+// ─── 단원 8: 사람이 만든 삶터, 도시 기본 ───
+{u:8,d:0,q:"도시의 일반적 특징으로 옳은 것은?",o:["인구 밀도가 낮음","1차 산업(농업) 중심","인구 밀집 + 2·3차 산업 발달","자급자족 경제"],a:2,ex:"도시는 많은 인구가 밀집하여 제조업(2차)과 서비스업(3차) 산업이 발달한 지역이다."},
+{u:8,d:0,q:"도시 내부에서 상업·업무·금융 기능이 집중된 지역은?",o:["주거 지역","공업 지역","도심(CBD)","녹지 지역"],a:2,ex:"도심(CBD: Central Business District)은 도시 중심부로 상업·업무·금융 기능이 집중되며 지가가 가장 높다."},
+{u:8,d:0,q:"도시 중심부의 지가 상승으로 주거 기능이 이탈하여 야간 인구가 감소하는 현상은?",o:["스프롤 현상","공동화(도넛) 현상","교외화","역도시화"],a:1,ex:"공동화 현상(도넛 현상)은 도심 지가 상승으로 주거 기능이 빠져나가 낮에는 붐비지만 야간에는 텅 비는 현상이다."},
+{u:8,d:0,q:"도시가 계획 없이 주변 지역으로 무질서하게 확산되는 현상은?",o:["공동화","스프롤 현상","역도시화","교외화"],a:1,ex:"스프롤 현상은 도시 성장이 빠르게 진행되면서 외곽으로 무질서하게 확산되는 현상이다."},
+{u:8,d:0,q:"도시 인구가 농촌이나 중소 도시로 이동하여 농촌 인구가 늘어나는 현상은?",o:["도시화","교외화","역도시화","이촌향도"],a:2,ex:"역도시화는 생활 수준 향상·교통 발달 등으로 도시 인구가 농촌이나 중소 도시로 이동하는 현상이다."},
+{u:8,d:0,q:"여러 대도시가 연결되어 거대 도시 연결망을 형성하는 것은?",o:["도시화","교외화","메갈로폴리스(거대 도시권)","역도시화"],a:2,ex:"메갈로폴리스는 여러 도시가 연결되어 거대한 도시권을 형성한 것으로, 미국 북동부 보스워시가 대표적이다."},
+{u:8,d:0,q:"뉴욕·런던·도쿄처럼 국제 금융·경제·문화의 핵심 거점이 되는 도시를 무엇이라 하는가?",o:["메갈로폴리스","세계 도시(글로벌 시티)","스마트 시티","위성 도시"],a:1,ex:"세계 도시는 국제 금융·기업 본부·문화·정보가 집중된 국제적 거점 도시이다."},
+{u:8,d:0,q:"도시 중심부가 주변 농촌보다 온도가 높게 나타나는 현상은?",o:["산성비 현상","열섬 현상","스프롤 현상","공동화 현상"],a:1,ex:"열섬 현상은 인공 열·콘크리트·인구 밀집 등으로 도심이 주변 농촌보다 온도가 높게 나타나는 현상이다."},
+{u:8,d:0,q:"ICT(정보통신기술)를 활용하여 도시 문제를 효율적으로 관리하는 미래형 도시는?",o:["메갈로폴리스","세계 도시","스마트 시티","위성 도시"],a:2,ex:"스마트 시티는 빅데이터·AI·IoT로 교통·에너지·환경·안전 등 도시 서비스를 최적화하는 지능형 도시이다."},
+{u:8,d:0,q:"낙후된 도심이 재개발·고급화되면서 기존 거주자(저소득층)가 임대료 상승으로 밀려나는 현상은?",o:["역도시화","스프롤 현상","젠트리피케이션","교외화"],a:2,ex:"젠트리피케이션은 낙후 지역 재개발로 지역이 고급화되면서 저소득 거주자·소상공인이 밀려나는 문제이다."},
+{u:8,d:0,q:"도시화율이란?",o:["도시 면적 비율","전체 인구 중 도시 거주 인구의 비율","도시 GDP 비중","도시 내 취업자 비율"],a:1,ex:"도시화율은 전체 인구 중 도시 지역에 거주하는 인구의 비율을 나타내는 지표이다."},
+{u:8,d:0,q:"도시화의 초기 단계에서 나타나는 주요 인구 이동 현상은?",o:["도시→농촌 이동","농촌→도시 이동(이촌향도)","교외→도심 이동","역도시화"],a:1,ex:"도시화 초기에는 농촌의 인구가 일자리를 찾아 도시로 대규모 이동(이촌향도)하는 현상이 두드러진다."},
+{u:8,d:0,q:"개발도상국 도시에서 슬럼이 형성되는 주된 원인은?",o:["지나친 도시 계획","급격한 도시화 + 빈곤층 대거 유입","고령화","출생률 감소"],a:1,ex:"개발도상국의 급격한 도시화로 저소득층이 충분한 주택 없이 도시로 유입되어 불량 주거 지역인 슬럼이 형성된다."},
+{u:8,d:0,q:"도시 교통 문제 해결에 가장 효과적인 방법은?",o:["도로만 무한정 넓히기","대중교통 확충 + 교통 수요 관리","개인 자동차 지원","주차 공간 확대"],a:1,ex:"대중교통 확충과 혼잡 통행료 부과 등 수요 관리 정책이 도시 교통 문제를 효과적으로 해결할 수 있다."},
+{u:8,d:0,q:"지속 가능한 도시 발전이 추구하는 세 가지 균형은?",o:["인구 집중·경제 효율·환경 개발","경제 성장·사회 형평성·환경 보전의 균형","문화 획일화·경제 발전·인구 증가","교통 확충·주거 개발·녹지 제거"],a:1,ex:"지속 가능한 도시(SDGs 11)는 경제 성장, 사회 형평성, 환경 보전을 균형 있게 추구한다."},
+
+// ─── 단원 8: 고난도 ───
+{u:8,d:1,q:"젠트리피케이션의 문제점과 이를 완화하기 위한 정책으로 가장 적절한 것은?",o:["문제없음 – 지역이 발전하므로 환영할 일","기존 거주자 이주 문제 → 임대료 상한제·원주민 이주비 지원 등 사회적 방안 필요","도심 재개발 완전 금지","외국 자본 유치 확대"],a:1,ex:"젠트리피케이션으로 발생하는 원주민 이주 문제를 완화하기 위해 임대료 규제, 공공 임대 주택 확충, 원주민 지원 정책이 필요하다."},
+{u:8,d:1,q:"스마트 시티 실현의 핵심 기술과 과제로 가장 올바르게 연결된 것은?",o:["핵심 기술: 도로 확장 / 과제: 인구 감소","핵심 기술: ICT(빅데이터·AI·IoT) / 과제: 개인 정보 보호·디지털 격차 해소","핵심 기술: 공장 건설 / 과제: 대기 오염","핵심 기술: 농업 기술 / 과제: 식량 자급"],a:1,ex:"스마트 시티는 빅데이터·AI·IoT가 핵심이며, 개인 정보 침해 위험과 디지털 기술 접근 격차 해소가 주요 과제이다."},
+{u:8,d:1,q:"공동화 현상이 심한 도심 활성화를 위한 도시 재생의 방향으로 옳은 것은?",o:["전면 철거 후 고층 빌딩 건설만 추진","기존 역사·문화 자원 보존 + 주거 기능 회복 + 지역 공동체 강화","도심을 완전히 공원화","외국인 전용 구역으로 개발"],a:1,ex:"현대 도시 재생은 전면 재개발이 아닌 지역의 역사·문화 자원을 살리면서 주거·상업·문화 기능을 복합적으로 회복시키는 방향으로 진행된다."},
+{u:8,d:1,q:"선진국에서 역도시화가 나타나는 사회·경제적 배경은?",o:["도시 주택 가격 하락","교통 발달(승용차·고속 교통)·재택 근무 확대·자연 환경 선호로 도시 외 지역 거주 가능성↑","농촌 지원금이 높아서","도시 시설이 열악해서"],a:1,ex:"교통 발달로 원거리 통근이 가능해지고, 재택 근무 확산·삶의 질 중시 경향으로 자연환경이 좋은 농촌·중소 도시 이주가 늘고 있다."},
+{u:8,d:1,q:"도시 내 녹지 공간 확충이 '열섬 현상' 완화에 기여하는 원리는?",o:["콘크리트 반사율을 높여서","식물의 증산 작용과 차양 효과로 도시 기온을 낮추기 때문","녹지가 자동차 배기가스를 흡수해서","건물 높이를 낮춰서"],a:1,ex:"나무와 식물은 증산 작용(물 증발로 주변 냉각)과 그늘 효과로 도심 온도를 낮추어 열섬 현상을 완화한다."}
+];
+
+// ══════════════════════════════════════════════
+//  STATE & STORAGE
+// ══════════════════════════════════════════════
+let history={};
+try{history=JSON.parse(localStorage.getItem('sqv3_h')||'{}')}catch(e){}
+function saveH(){try{localStorage.setItem('sqv3_h',JSON.stringify(history))}catch(e){}}
+
+let curQ=[],curIdx=0,curScore=0,answered=false,curMode=null,curUnit=null,lastWrongSet=[];
+
+function getKey(q){return QS.indexOf(q)}
+function getH(q){const k=getKey(q);return history[k]||(history[k]={c:0,w:0,t:0}),history[k]}
+
+// ══════════════════════════════════════════════
+//  UI HELPERS
+// ══════════════════════════════════════════════
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function switchTab(id,el){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+  if(id==='wrong-tab')renderWrong();
+  if(id==='theory-tab')buildTheory();
+}
+
+// ══════════════════════════════════════════════
+//  HOME BUILD
+// ══════════════════════════════════════════════
+function buildUnits(){
+  const grid=document.getElementById('unit-grid');
+  grid.innerHTML='';
+  UNITS.forEach(u=>{
+    const qs=QS.filter(q=>q.u===u.id);
+    const done=qs.filter(q=>getH(q).t>0).length;
+    const correct=qs.filter(q=>getH(q).c>0).length;
+    const pct=qs.length>0?Math.round(done/qs.length*100):0;
+    const card=document.createElement('div');
+    card.className='unit-card';
+    card.innerHTML=`<span class="unit-badge" style="background:${u.bg};color:${u.col}">단원 ${u.id}</span>
+    <div class="unit-name">${u.name}</div>
+    <div class="unit-count">${qs.length}문제 · 정답 ${correct}/${done}</div>
+    <div class="unit-pb"><div class="unit-pf" style="width:${pct}%;background:${u.col}"></div></div>`;
+    card.onclick=()=>startQuiz(u.id,'all');
+    grid.appendChild(card);
+  });
+}
+function updateStats(){
+  document.getElementById('st-total').textContent=QS.length;
+  const ks=QS;
+  const solved=ks.filter(q=>getH(q).t>0).length;
+  const correct=ks.filter(q=>getH(q).c>0).length;
+  document.getElementById('st-solved').textContent=solved;
+  document.getElementById('st-correct').textContent=correct;
+  document.getElementById('st-rate').textContent=solved>0?Math.round(correct/solved*100)+'%':'0%';
+}
+
+// ══════════════════════════════════════════════
+//  THEORY BUILD
+// ══════════════════════════════════════════════
+let theoryBuilt=false;
+function buildTheory(){
+  if(theoryBuilt)return;
+  theoryBuilt=true;
+  const nav=document.getElementById('theory-nav');
+  THEORY.forEach((t,i)=>{
+    const btn=document.createElement('button');
+    btn.className='t-nav-btn'+(i===0?' active':'');
+    btn.textContent=`단원${t.u}`;
+    btn.onclick=()=>{
+      document.querySelectorAll('.t-nav-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      renderTheory(i);
+    };
+    nav.appendChild(btn);
+  });
+  renderTheory(0);
+}
+function renderTheory(idx){
+  const t=THEORY[idx];
+  const u=UNITS.find(u=>u.id===t.u);
+  const cont=document.getElementById('theory-content');
+  let html=`<div class="theory-card">
+    <span class="t-unit-badge" style="background:${u.bg};color:${u.col}">단원 ${u.id} · ${u.name}</span>
+    <div class="t-title">${t.title}</div>`;
+  t.sections.forEach(s=>{
+    html+=`<div class="t-section"><div class="t-sec-title">${s.t}</div>`;
+    if(s.body) html+=`<div class="t-body">${s.body}</div>`;
+    if(s.highlight) html+=`<div class="t-highlight">${s.highlight}</div>`;
+    if(s.formula) html+=`<div class="t-formula">${s.formula}</div>`;
+    if(s.table){
+      html+=`<div style="overflow-x:auto"><table class="t-table"><thead><tr>${s.table.head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>`;
+      s.table.rows.forEach(r=>{html+=`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`;});
+      html+=`</tbody></table></div>`;
+    }
+    if(s.items){
+      html+=`<ul class="t-list">`;
+      s.items.forEach(item=>{ html+=`<li>${item}</li>`; });
+      html+=`</ul>`;
+    }
+    html+=`</div>`;
+  });
+  html+=`</div>`;
+  html+=`<div class="theory-btns">
+    <button class="theory-btn" onclick="startQuiz(${t.u},'all')">단원 ${t.u} 전체 풀기</button>
+    <button class="theory-btn" onclick="startQuiz(${t.u},'normal')">기본만</button>
+    <button class="theory-btn hard" onclick="startQuiz(${t.u},'hard')">고난도만</button>
+  </div>`;
+  cont.innerHTML=html;
+}
+
+// ══════════════════════════════════════════════
+//  WRONG NOTE
+// ══════════════════════════════════════════════
+function renderWrong(filterUnit=0){
+  const cont=document.getElementById('wrong-content');
+  let pool=QS.filter(q=>getH(q).w>0);
+  if(filterUnit>0) pool=pool.filter(q=>q.u===filterUnit);
+  pool.sort((a,b)=>getH(b).w-getH(a).w);
+
+  let html=`<div class="wrong-filter">
+    <button class="filter-btn ${filterUnit===0?'active':''}" onclick="renderWrong(0)">전체</button>`;
+  UNITS.forEach(u=>{
+    const cnt=QS.filter(q=>q.u===u.id&&getH(q).w>0).length;
+    if(cnt>0) html+=`<button class="filter-btn ${filterUnit===u.id?'active':''}" onclick="renderWrong(${u.id})">단원${u.id}(${cnt})</button>`;
+  });
+  html+=`</div>`;
+
+  if(!pool.length){
+    cont.innerHTML=html+`<div class="empty-state">아직 오답 문제가 없습니다.<br>문제를 풀면 오답이 기록됩니다.</div>`;
+    return;
+  }
+  html+=`<div style="display:flex;gap:7px;margin-bottom:.75rem">
+    <button class="big-btn btn-amber" style="margin:0" onclick="startWrongOnly(${filterUnit})">
+      <div class="btn-icon" style="width:28px;height:28px">⚡</div>
+      <div class="btn-label" style="font-size:12px">오답만 풀기 (${pool.length}문제)</div>
+    </button>
+  </div>`;
+  html+=`<div class="wrong-list">`;
+  pool.forEach(q=>{
+    const h=getH(q);
+    const u=UNITS.find(u=>u.id===q.u);
+    const rate=h.t>0?Math.round(h.c/h.t*100):0;
+    const diffBg=q.d===1?'#FCEBEB':'#E6F1FB';
+    const diffCol=q.d===1?'#A32D2D':'#0C447C';
+    html+=`<div class="wrong-item" onclick="startSingleQ(${QS.indexOf(q)})">
+      <div class="wi-q">${q.q}</div>
+      <div class="wi-foot">
+        <span class="pill" style="background:${u.bg};color:${u.col}">단원${q.u}</span>
+        <span class="pill" style="background:${diffBg};color:${diffCol}">${q.d===1?'고난도':'기본'}</span>
+        <span class="wi-wrong">오답 ${h.w}회</span>
+        <span class="wi-ok">정답 ${h.c}회</span>
+        <span class="wi-rate">정답률 ${rate}%</span>
+      </div>
+    </div>`;
+  });
+  html+=`</div>`;
+  cont.innerHTML=html;
+}
+
+// ══════════════════════════════════════════════
+//  QUIZ CONTROL
+// ══════════════════════════════════════════════
+function startQuiz(unitId,mode){
+  curMode=mode; curUnit=unitId;
+  let pool=unitId==='all'?[...QS]:[...QS.filter(q=>q.u===unitId)];
+  if(mode==='normal') pool=pool.filter(q=>q.d===0);
+  else if(mode==='hard') pool=pool.filter(q=>q.d===1);
+  if(!pool.length){alert('해당 조건의 문제가 없습니다.');return;}
+  curQ=pool.sort(()=>Math.random()-.5);
+  curIdx=0;curScore=0;lastWrongSet=[];
+  showScreen('quiz');
+  const uName=unitId==='all'?'전체':UNITS.find(u=>u.id===unitId)?.name;
+  const modeLabel=mode==='hard'?' · 고난도':mode==='normal'?' · 기본':'';
+  document.getElementById('quiz-title').textContent=uName+modeLabel;
+  showQuestion();
+}
+function startWrongOnly(filterUnit=0){
+  let pool=QS.filter(q=>getH(q).w>0);
+  if(filterUnit>0) pool=pool.filter(q=>q.u===filterUnit);
+  if(!pool.length){alert('오답 문제가 없습니다. 먼저 문제를 풀어보세요!');return;}
+  curMode='wrong'; curUnit=filterUnit||'all';
+  curQ=pool.sort(()=>Math.random()-.5);
+  curIdx=0;curScore=0;lastWrongSet=[];
+  showScreen('quiz');
+  document.getElementById('quiz-title').textContent='오답 문제'+(filterUnit>0?` · 단원${filterUnit}`:'');
+  showQuestion();
+}
+function startTopWrong(){
+  const pool=QS.filter(q=>getH(q).w>0).sort((a,b)=>getH(b).w-getH(a).w).slice(0,30);
+  if(!pool.length){alert('오답 문제가 없습니다. 먼저 문제를 풀어보세요!');return;}
+  curMode='topwrong';curUnit='all';
+  curQ=pool.sort(()=>Math.random()-.5);
+  curIdx=0;curScore=0;lastWrongSet=[];
+  showScreen('quiz');
+  document.getElementById('quiz-title').textContent='최다 오답 TOP 30';
+  showQuestion();
+}
+function startWrongOnlyResult(){
+  if(!lastWrongSet.length){alert('이 세트에서 오답이 없습니다!');return;}
+  curMode='wrong';curUnit='all';
+  curQ=[...lastWrongSet].sort(()=>Math.random()-.5);
+  curIdx=0;curScore=0;lastWrongSet=[];
+  showScreen('quiz');
+  document.getElementById('quiz-title').textContent='오답 다시 풀기';
+  showQuestion();
+}
+function startSingleQ(idx){
+  curMode='single';curUnit='single';
+  curQ=[QS[idx]];curIdx=0;curScore=0;lastWrongSet=[];
+  showScreen('quiz');
+  document.getElementById('quiz-title').textContent='문제 다시 풀기';
+  showQuestion();
+}
+
+function showQuestion(){
+  const q=curQ[curIdx];
+  answered=false;
+  const total=curQ.length;
+  document.getElementById('prog-text').textContent=`${curIdx+1} / ${total}`;
+  document.getElementById('score-text').textContent=`정답 ${curScore}`;
+  document.getElementById('prog-fill').style.width=(curIdx/total*100)+'%';
+  document.getElementById('q-num').textContent=`Q${curIdx+1}`;
+  const badge=document.getElementById('diff-badge');
+  badge.textContent=q.d===1?'고난도':'기본';
+  badge.className='diff-badge '+(q.d===1?'diff-hard':'diff-normal');
+  const u=UNITS.find(u=>u.id===q.u);
+  const ub=document.getElementById('unit-badge-q');
+  ub.textContent='단원'+q.u;
+  ub.style.cssText=`background:${u.bg};color:${u.col}`;
+  document.getElementById('q-text').textContent=q.q;
+  const opts=document.getElementById('options');
+  opts.innerHTML='';
+  q.o.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='opt-btn';
+    btn.innerHTML=`<span class="opt-num">${i+1}</span><span>${opt}</span>`;
+    btn.onclick=()=>selectAnswer(i,q,btn);
+    opts.appendChild(btn);
+  });
+  const fb=document.getElementById('feedback');
+  fb.style.display='none';fb.className='feedback-box';
+  document.getElementById('next-btn').style.display='none';
+}
+function selectAnswer(i,q,clickedBtn){
+  if(answered)return;
+  answered=true;
+  document.querySelectorAll('.opt-btn').forEach(b=>b.disabled=true);
+  const correct=i===q.a;
+  if(correct){clickedBtn.classList.add('correct');curScore++;}
+  else{clickedBtn.classList.add('wrong');document.querySelectorAll('.opt-btn')[q.a].classList.add('correct');lastWrongSet.push(q);}
+  const fb=document.getElementById('feedback');
+  fb.style.display='block';
+  fb.className='feedback-box '+(correct?'feedback-correct':'feedback-wrong');
+  fb.textContent=(correct?'정답입니다! ':'오답입니다. ')+(q.ex||'');
+  const nb=document.getElementById('next-btn');
+  nb.style.display='block';
+  nb.textContent=curIdx+1<curQ.length?'다음 문제 →':'결과 보기 →';
+  const h=getH(q);
+  h.t++;
+  if(correct)h.c++;else h.w++;
+  saveH();
+}
+function nextQ(){
+  curIdx++;
+  if(curIdx>=curQ.length){showResult();return;}
+  showQuestion();
+}
+function showResult(){
+  showScreen('result');
+  const pct=Math.round(curScore/curQ.length*100);
+  document.getElementById('res-score').textContent=`${curScore} / ${curQ.length}`;
+  document.getElementById('res-sub').textContent=`정답률 ${pct}%`;
+  let grade=pct>=90?'최우수 — 완벽해요!':pct>=70?'우수 — 잘했어요!':pct>=50?'보통 — 더 노력해보세요':'분발 — 다시 도전!';
+  document.getElementById('res-grade').textContent=grade;
+  document.getElementById('res-pct-lbl').textContent=pct+'%';
+  setTimeout(()=>{document.getElementById('res-bar').style.width=pct+'%';},100);
+  document.getElementById('res-bar').style.background=pct>=70?'var(--green)':pct>=50?'var(--amber)':'var(--red)';
+  updateStats();buildUnits();
+}
+function retryQuiz(){startQuiz(curUnit,curMode);}
+function goHome(){showScreen('home');updateStats();buildUnits();}
+
+// ── 全角括号 fix for startWrongOnly inside onclick string ──
+// already defined above; also fix Korean parenthesis:
+var startWrongOnlyAlias=startWrongOnly;
+
+// ══════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════
+updateStats();buildUnits();
+</script>
+</body>
+</html>
